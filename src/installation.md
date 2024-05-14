@@ -1,0 +1,3 @@
+# Installation
+
+You can install CRISPResso2 a few different ways...

@@ -1,0 +1,6 @@
+[book]
+authors = ["Cole Lyman"]
+language = "en"
+multilingual = false
+src = "src"
+title = "CRISPResso2 Documentation"
