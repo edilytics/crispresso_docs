@@ -6,6 +6,7 @@
 # CRISPResso2 Suite
 
 - [CRISPResso](./suite/crispresso/tool.md)
+  - [Guardrails](./suite/crispresso/guardrails.md)
   - [CRISPResso Parameters](./suite/crispresso/parameters.md)
   - [CRISPResso Examples](./suite/crispresso/examples.md)
 - [CRISPRessoBatch](./suite/batch/tool.md)
