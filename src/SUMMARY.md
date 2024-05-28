@@ -3,7 +3,7 @@
 [Installation](./installation.md)
 [About](./about.md)
 
-# CRISPResso2 Suite
+# CRISPResso Suite
 
 - [CRISPResso](./suite/core/tool.md)
   - [Guardrails](./suite/core/guardrails.md)

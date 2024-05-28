@@ -22,6 +22,7 @@ def get_tool_dict(args_dict, tool_name):
 
 def create_tool_parameter_markdown(tool, sub_dict):
     with open(f'./src/suite/{tool.lower()}/parameters.md', 'w') as fh:
+        fh.write(f'# CRISPResso{tool if tool != "Core" else ""} Parameters\n\n')
         for key, value in sub_dict.items():
             if value['help'] == 'SUPPRESS':
                 continue
