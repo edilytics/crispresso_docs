@@ -6,9 +6,13 @@ def download_and_parse_args_json(json_url='https://raw.githubusercontent.com/pin
         response = fh.read().decode('utf-8')
         return json.loads(response)
 
-    
+
+def loop_over_args_json(args_dictionary):
+    args = download_and_parse_args_json()
+    for key, value in args.items():
+        print(key, value)
 
 if __name__ == '__main__':
-
-    print(download_and_parse_args_json())
+    args_dictionary = download_and_parse_args_json()
+    loop_over_args_json(args_dictionary)
    
