@@ -4,6 +4,17 @@ For more on how CRISPResso works read the freely available published paper [here
 
 If you like CRISPResso please support us by citing it in your work:
 
+```
+Clement K, Rees H, Canver MC, Gehrke JM, Farouni R, Hsu JY, Cole MA, Liu DR, Joung JK, Bauer DE, Pinello L.
+CRISPResso2 provides accurate and rapid genome editing sequence analysis.
+Nat Biotechnol. 2019 Mar; 37(3):224-226. doi: 10.1038/s41587-019-0032-3. PubMed PMID: 30809026.
+
+Pinello L, Canver MC, Hoban MD, Orkin SH, Kohn DB, Bauer DE, Yuan GC. 
+Analyzing CRISPR genome-editing experiments with CRISPResso. 
+Nature biotechnology. 2016 Jul;34(7):695-7.
+```
+
+BibTex:
 
 ```
 @article{clement2019crispresso2,
