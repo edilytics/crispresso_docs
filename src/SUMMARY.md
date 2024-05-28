@@ -6,9 +6,9 @@
 # CRISPResso Suite
 
 - [CRISPResso](./suite/core/tool.md)
-  - [Guardrails](./suite/core/guardrails.md)
   - [CRISPResso Parameters](./suite/core/parameters.md)
   - [CRISPResso Examples](./suite/core/examples.md)
+  - [Guardrails](./suite/core/guardrails.md)
 - [CRISPRessoBatch](./suite/batch/tool.md)
   - [CRISPRessoBatch Parameters](./suite/batch/parameters.md)
   - [CRISPRessoBatch Examples](./suite/batch/examples.md)
@@ -24,7 +24,6 @@
 - [CRISPRessoMeta](./suite/meta/tool.md)
   - [CRISPRessoMeta Parameters](./suite/meta/parameters.md)
 - [CRISPRessoAggregate](./suite/aggregate/tool.md)
-  - [CRISPRessoAggregate Parameters](./suite/aggregate/parameters.md)
   - [CRISPRessoAggregate Examples](./suite/aggregate/examples.md)
 - [CRISPRessoPro](./suite/pro/tool.md)
 
