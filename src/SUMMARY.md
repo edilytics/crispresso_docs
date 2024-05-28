@@ -31,6 +31,7 @@
 
 # Troubleshooting
 
+[FAQ](./suite/troubleshoot/faq.md)
 
 ---
 
