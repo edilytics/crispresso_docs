@@ -54,3 +54,4 @@ A file in the correct format should look like this:
 
 The user can easily create this file with any text editor or with spreadsheet software like Excel (Microsoft), Numbers (Apple) or Sheets (Google Docs) and then save it as tab delimited file.
 {{#inlucde ./short_usage.md}}
+{{#include ./short_usage.md}}

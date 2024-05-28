@@ -26,3 +26,4 @@ Descriptions file containing the coordinates of the regions to analyze and some 
 
 - CODING_SEQUENCE (OPTIONAL): Subsequence(s) of the genomic segment corresponding to coding sequences. If more than one, separate by commas and not spaces. If not available, enter NA.
 {{#inlucde ./short_usage.md}}
+{{#include ./short_usage.md}}

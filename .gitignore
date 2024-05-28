@@ -7,3 +7,10 @@ src/suite/wgs/parameters.md
 src/suite/compare/parameters.md
 src/suite/meta/parameters.md
 src/suite/aggregate/parameters.md
+src/suite/core/short_usage.md
+src/suite/batch/short_usage.md
+src/suite/pooled/short_usage.md
+src/suite/wgs/short_usage.md
+src/suite/compare/short_usage.md
+src/suite/meta/short_usage.md
+src/suite/aggregate/short_usage.md

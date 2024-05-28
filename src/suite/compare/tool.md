@@ -8,3 +8,4 @@ To run CRISPRessoCompare you must provide:
 1. Two output folders generated with CRISPResso using the same reference amplicon and settings but on different datasets.
 2. Optionally a name for each condition to use for the plots, and the name of the output folder
 {{#inlucde ./short_usage.md}}
+{{#include ./short_usage.md}}
