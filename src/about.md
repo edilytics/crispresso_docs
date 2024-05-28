@@ -8,14 +8,29 @@ Briefly, CRISPResso:
 - Quantifies insertions, mutations and deletions to determine whether a read is modified or unmodified by genome editing
 - Summarizes editing results in intuitive plots and datasets
 
-CRISPResso is a suite of specific tools:
+## Tools
 
-- [CRISPResso](/suite/core/tool.md) - for analyzing and interpreting single experimental conditions at a single site
+CRISPResso is a suite of complementary tools:
+
+- [CRISPResso](/suite/core/tool.md) - for analyzing and interpreting single experimental conditions on a single amplicon
 - [CRISPRessoBatch](/suite/batch/tool.md) - for analyzing and comparing multiple experimental conditions at the same site
 - [CRISPRessoPooled](/suite/pooled/tool.md) - for analyzing multiple amplicons from a pooled amplicon sequencing experiment
 - [CRISPRessoWGS](/suite/wgs/tool.md) - for analyzing specific sites in whole-genome sequencing samples
 - [CRISPRessoCompare](/suite/compare/tool.md) - for comparing editing between two samples (e.g., treated vs control)
 - [CRISPRessoAggregate](/suite/aggregate/tool.md) - for aggregating results from previously-run CRISPResso analyses
+
+## How can you use CRISPResso?
+
+CRISPResso can be used to analyze genome editing outcomes using cleaving nucleases (e.g. Cas9 or Cpf1) or noncleaving nucleases (e.g. base editors). The following operations can be automatically performed:
+
+- Filtering of low-quality reads
+- Adapter trimming
+- Alignment of reads to one or multiple reference sequences (in the case of multiple alleles)
+- Quantification of HDR and NHEJ outcomes (if the HDR sequence is provided)
+- Quantification frameshift/inframe mutations and identification affected splice sites (if an exon sequence is provided)
+- Visualization of the indel distribution and position (for cleaving nucleases)
+- Visualization of distribution and position of substitutions (for base editors)
+- Visualization of alleles and their frequencies
 
 ## CRISPResso processing
 
