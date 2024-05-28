@@ -7,12 +7,55 @@ def download_and_parse_args_json(json_url='https://raw.githubusercontent.com/pin
         return json.loads(response)
 
 
-def loop_over_args_json(args_dictionary):
+def loop_over_args_json(args_dict):
     args = download_and_parse_args_json()
     for key, value in args.items():
         print(key, value)
 
+
+def get_tool_dict(args_dict, tool_name):
+    sub_dict = {}
+    for key, value in args_dict["CRISPResso_args"].items():
+        if tool_name in value["tools"]:
+            sub_dict[key] = value
+    return sub_dict
+
+def create_tool_parameter_markdown(tool, sub_dict):
+    with open(f'./src/suite/{tool.lower()}/parameters.md', 'w') as fh:
+        for key, value in sub_dict.items():
+            if value['help'] == 'SUPPRESS':
+                continue
+            if 'name' in value:
+                name = f'{value['name']}'
+            else:
+                name = ''
+            if 'action' in value:
+                parameter_type = f"**Type**: `bool`"
+                default = f"**Default**: `False`"
+            else:
+                parameter_type = f"**Type**: `{value["type"]}`" if 'type' in value else ''
+                default = f"**Default**: `{value['default']}`" if 'default' in value and value['default'] else ''
+            template_line = f'''
+### {name}
+
+#### {', '.join(value["keys"])} {{ #{key} }}
+
+**Help**: {value["help"]}
+
+{parameter_type}
+
+{default}
+
+---
+
+'''
+            fh.write(template_line)
+    return
+
 if __name__ == '__main__':
-    args_dictionary = download_and_parse_args_json()
-    loop_over_args_json(args_dictionary)
+    args_dict = download_and_parse_args_json()
+    tools = ['Core', 'Batch', 'Pooled', 'WGS', 'Compare', 'Meta']
+    for tool in tools:
+        sub_dict = get_tool_dict(args_dict, tool)
+        create_tool_parameter_markdown(tool, sub_dict)
    
