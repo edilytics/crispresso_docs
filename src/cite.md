@@ -14,7 +14,7 @@ Analyzing CRISPR genome-editing experiments with CRISPResso.
 Nature biotechnology. 2016 Jul;34(7):695-7.
 ```
 
-BibTex:
+BibTeX:
 
 ```
 @article{clement2019crispresso2,
