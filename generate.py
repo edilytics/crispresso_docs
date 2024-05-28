@@ -30,9 +30,12 @@ def create_tool_parameter_markdown(tool, sub_dict):
                 name = f'{value["name"]}'
             else:
                 name = key.replace('_', ' ').title()
-            if 'action' in value:
+            if 'action' in value and value['action'] == 'store_true':
                 parameter_type = f"**Type**: `bool`"
                 default = f"**Default**: `False`"
+            elif 'action' in value and value['action'] == 'append':
+                parameter_type = f"**Type**: `str` (may be supplied multiple times)"
+                default = f"**Default**: `[]`"
             else:
                 parameter_type = f"**Type**: `{value['type']}`" if 'type' in value else ''
                 default = f"**Default**: `{value['default']}`" if 'default' in value and value['default'] else ''
