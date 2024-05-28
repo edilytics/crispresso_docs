@@ -27,4 +27,3 @@ Checks if the proportion of substitutions to other modifications is higher than 
 
 `LongAmpliconShortReadsGuardrail`: 
 Checks if the provided amplicon is more than <value> times the average length of read. (Default: 1.5)
-
