@@ -1,10 +1,10 @@
 # Installation
 
-CRISPResso2 can be installed using the [conda](http://conda.pydata.org/docs/intro.html) package manager [Bioconda](https://bioconda.github.io/), or it can be run using the [Docker](https://www.docker.com/) containerization system.
+CRISPResso can be installed using the [conda](http://conda.pydata.org/docs/intro.html) package manager [Bioconda](https://bioconda.github.io/), or it can be run using the [Docker](https://www.docker.com/) containerization system.
 
 ### Bioconda
 
-To install CRISPResso2 using Bioconda, download and install Anaconda Python, following the instructions at: [https://docs.anaconda.com/free/anaconda/install/](https://docs.anaconda.com/free/anaconda/install/).
+To install CRISPResso using Bioconda, download and install Anaconda Python, following the instructions at: [https://docs.anaconda.com/free/anaconda/install/](https://docs.anaconda.com/free/anaconda/install/).
 
 Open a terminal and type:
 
@@ -14,13 +14,13 @@ conda config --add channels bioconda
 conda config --add channels conda-forge
 ```
 
-To install CRISPResso2 into the current conda environment, type:
+To install CRISPResso into the current conda environment, type:
 
 ```
-conda install CRISPResso2
+conda install CRISPResso
 ```
 
-Alternatively, to create a new environment named `crispresso2_env` with CRISPResso2, type:
+Alternatively, to create a new environment named `crispresso2_env` with CRISPResso, type:
 
 ```
 conda create -n crispresso2_env -c bioconda crispresso2
@@ -58,19 +58,19 @@ If you choose to use the `CONDA_SUBDIR=osx-64` method, note that if you install 
 
 ### Docker
 
-CRISPResso2 can be used via the Docker containerization system. This system allows CRISPResso2 to run on your system without configuring and installing additional packages. To run CRISPResso2, first download and install docker: [https://docs.docker.com/engine/installation/](https://docs.docker.com/engine/installation/)
+CRISPResso can be used via the Docker containerization system. This system allows CRISPResso to run on your system without configuring and installing additional packages. To run CRISPResso, first download and install docker: [https://docs.docker.com/engine/installation/](https://docs.docker.com/engine/installation/)
 
 Next, Docker must be configured to access your hard drive and to run with sufficient memory. These parameters can be found in the Docker settings menu. To allow Docker to access your hard drive, select 'Shared Drives' and make sure your drive name is selected. To adjust the memory allocation, select the 'Advanced' tab and allocate at least 4G of memory.
 
-To run CRISPResso2, make sure Docker is running, then open a command prompt (Mac) or Powershell (Windows). Change directories to the location where your data is, and run the following command:
+To run CRISPResso, make sure Docker is running, then open a command prompt (Mac) or Powershell (Windows). Change directories to the location where your data is, and run the following command:
 
 ```
 docker run -v ${PWD}:/DATA -w /DATA -i pinellolab/crispresso2 CRISPResso -h
 ```
 
-The first time you run this command, it will download the Docker image. The `-v` parameter mounts the current directory to be accessible by CRISPResso2, and the `-w` parameter sets the CRISPResso2 working directory. As long as you are running the command from the directory containing your data, you should not change the Docker `-v` or `-w` parameters.
+The first time you run this command, it will download the Docker image. The `-v` parameter mounts the current directory to be accessible by CRISPResso, and the `-w` parameter sets the CRISPResso working directory. As long as you are running the command from the directory containing your data, you should not change the Docker `-v` or `-w` parameters.
 
-Additional parameters for CRISPResso2 as described below can be added to this command. For example,
+Additional parameters for CRISPResso as described below can be added to this command. For example,
 
 ```
 docker run -v ${PWD}:/DATA -w /DATA -i pinellolab/crispresso2 CRISPResso -r1 sample.fastq.gz -a ATTAACCAAG
