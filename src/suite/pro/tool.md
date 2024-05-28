@@ -1,15 +1,17 @@
 # CRISPRessoPro
 
-CRISPRessoPro is a Python package that extends the functionality of the CRISPResso suite of tools, aimed at adding helpful functionality for commercial users. 
+CRISPRessoPro is a Python package that extends the functionality of the CRISPResso suite of tools, offering additional features tailored for commercial users. 
 
-While CRISPResso is an open-source tool that is free for academics, it is maintained and supported a team of full-time developers. This is made possible due to CRISPResso licences purchased by these for-profit companies who use CRISPResso. 
+While CRISPResso is an open-source tool available for free academic use, it is maintained and supported by a team of full-time developers. This support is made possible through licenses purchased by for-profit companies using CRISPResso. Please see the [license terms here](/license.html).
 
-We will continue to extend CRISPRessoPro's feature set in the future, but currently it adds the following functionality:
+Currently, the package adds the following functionality:
 
-- New interactive plots in the reports using d3.
+- Creation of new interactive plots in reports using d3.
 
-- Customize the colors used in the plots
+- Customization of plot colors
 
-- Modify the values of when a guardrail warning is triggered
+- Modification of guardrail warning trigger cutoffs.
 
-- CRISPRessoPro is available at no extra charge to all commercial users who have purchased a license. Please reach out to support@edilytics.com for more information on accessing CRISPRessoPro, or licensing@edilytics.com for a license.
+We are actively developing additional features for CRISPRessoPro and expect to release updates frequently to meet the evolving needs of our commercial partners.
+
+CRISPRessoPro is available at no extra charge to all commercial users with a valid license. For more information on accessing CRISPRessoPro, please contact <support@edilytics.com>. For licensing inquiries, reach out to <licensing@edilytics.com>.
