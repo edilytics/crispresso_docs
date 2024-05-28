@@ -1,5 +1,6 @@
 book
 src/suite/core/parameters.md
+src/suite/core/tool.md
 src/suite/batch/parameters.md
 src/suite/pooled/parameters.md
 src/suite/wgs/parameters.md
