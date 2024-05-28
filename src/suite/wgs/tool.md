@@ -1,2 +1,2 @@
 # CRISPRessoWGS
-{{#inlucde ./short_usage.md}}
+{{#include ./short_usage.md}}
