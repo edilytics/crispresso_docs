@@ -1,28 +1,16 @@
 # About
 
-CRISPResso is a software pipeline designed to enable rapid and intuitive interpretation of genome editing experiments. A limited web implementation is available at: [http://crispresso2.pinellolab.org/](http://crispresso2.pinellolab.org/).
+CRISPResso is a software pipeline designed to enable rapid and intuitive interpretation of genome editing experiments. A limited web implementation is available at: <http://crispresso2.pinellolab.org/> or <http://crispresso.com>.
 
 Briefly, CRISPResso:
 
-- aligns sequencing reads to a reference sequence
-- quantifies insertions, mutations and deletions to determine whether a read is modified or unmodified by genome editing
-- summarizes editing results in intuitive plots and datasets
+- Aligns sequencing reads to a reference sequence
+- Quantifies insertions, mutations and deletions to determine whether a read is modified or unmodified by genome editing
+- Summarizes editing results in intuitive plots and datasets
 
-## What can I do with CRISPResso?
+CRISPResso is a suite of specific tools:
 
-CRISPResso can be used to analyze genome editing outcomes using cleaving nucleases (e.g. Cas9 or Cpf1) or noncleaving nucleases (e.g. base editors). The following operations can be automatically performed:
-
-- filtering of low-quality reads
-- adapter trimming
-- alignment of reads to one or multiple reference sequences (in the case of multiple alleles)
-- quantification of HDR and NHEJ outcomes (if the HDR sequence is provided)
-- quantification frameshift/inframe mutations and identification affected splice sites (if an exon sequence is provided)
-- visualization of the indel distribution and position (for cleaving nucleases)
-- visualization of distribution and position of substitutions (for base editors)
-- visualization of alleles and their frequencies
-
-In addition, CRISPResso can be run as part of a larger tool suite:
-
+- [CRISPResso](/suite/core/tool.md) - for analyzing and interpreting single experimental conditions at a single site
 - [CRISPRessoBatch](/suite/batch/tool.md) - for analyzing and comparing multiple experimental conditions at the same site
 - [CRISPRessoPooled](/suite/pooled/tool.md) - for analyzing multiple amplicons from a pooled amplicon sequencing experiment
 - [CRISPRessoWGS](/suite/wgs/tool.md) - for analyzing specific sites in whole-genome sequencing samples
