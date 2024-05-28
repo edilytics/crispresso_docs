@@ -4,7 +4,7 @@ CRISPResso2 can be installed using the [conda](http://conda.pydata.org/docs/intr
 
 ### Bioconda
 
-To install CRISPResso2 using Bioconda, download and install Anaconda Python, following the instructions at: https://www.anaconda.com/distribution/.
+To install CRISPResso2 using Bioconda, download and install Anaconda Python, following the instructions at: [https://docs.anaconda.com/free/anaconda/install/](https://docs.anaconda.com/free/anaconda/install/).
 
 Open a terminal and type:
 
@@ -58,7 +58,7 @@ If you choose to use the `CONDA_SUBDIR=osx-64` method, note that if you install 
 
 ### Docker
 
-CRISPResso2 can be used via the Docker containerization system. This system allows CRISPResso2 to run on your system without configuring and installing additional packages. To run CRISPResso2, first download and install docker: https://docs.docker.com/engine/installation/
+CRISPResso2 can be used via the Docker containerization system. This system allows CRISPResso2 to run on your system without configuring and installing additional packages. To run CRISPResso2, first download and install docker: [https://docs.docker.com/engine/installation/](https://docs.docker.com/engine/installation/)
 
 Next, Docker must be configured to access your hard drive and to run with sufficient memory. These parameters can be found in the Docker settings menu. To allow Docker to access your hard drive, select 'Shared Drives' and make sure your drive name is selected. To adjust the memory allocation, select the 'Advanced' tab and allocate at least 4G of memory.
 
