@@ -26,14 +26,14 @@ def create_tool_parameter_markdown(tool, sub_dict):
             if value['help'] == 'SUPPRESS':
                 continue
             if 'name' in value:
-                name = f'{value['name']}'
+                name = f'{value["name"]}'
             else:
-                name = ''
+                name = key.replace('_', ' ').title()
             if 'action' in value:
                 parameter_type = f"**Type**: `bool`"
                 default = f"**Default**: `False`"
             else:
-                parameter_type = f"**Type**: `{value["type"]}`" if 'type' in value else ''
+                parameter_type = f"**Type**: `{value['type']}`" if 'type' in value else ''
                 default = f"**Default**: `{value['default']}`" if 'default' in value and value['default'] else ''
             template_line = f'''
 ### {name}
