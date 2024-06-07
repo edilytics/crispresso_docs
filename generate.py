@@ -57,13 +57,13 @@ def create_tool_parameter_markdown(tool, sub_dict):
     return
 
 def create_tool_short_usage_markdown(tool, sub_dict):
-    short_usage = f"`CRISPResso{tool if tool != 'Core' else ''}` "
-    for key, value in sub_dict.items():
-        if value['help'] == 'SUPPRESS':
-            continue
-        short_usage += f"[&#8209;&#8209;`{key}`](parameters.md#{key}) "
     with open(f'./src/suite/{tool.lower()}/short_usage.md', 'w') as fh:
-        fh.write(short_usage)
+        fh.write(f'## CRISPResso{tool if tool != "Core" else ""} Usage\n\n')
+        fh.write(f"`CRISPResso{tool if tool != 'Core' else ''}` ")
+        for key, value in sub_dict.items():
+            if value['help'] == 'SUPPRESS':
+                continue
+            fh.write(f"[`‑‑{key}`](parameters.md#{key}) ")
 
 if __name__ == '__main__':
     args_dict = download_and_parse_args_json()
@@ -72,4 +72,3 @@ if __name__ == '__main__':
         sub_dict = get_tool_dict(args_dict, tool)
         create_tool_parameter_markdown(tool, sub_dict)
         create_tool_short_usage_markdown(tool, sub_dict)
-   

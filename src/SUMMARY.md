@@ -1,7 +1,7 @@
 # Summary
 
-[Installation](./installation.md)
 [About](./about.md)
+[Installation](./installation.md)
 
 # CRISPResso Suite
 
@@ -13,6 +13,9 @@
   - [CRISPRessoBatch Parameters](./suite/batch/parameters.md)
   - [CRISPRessoBatch Examples](./suite/batch/examples.md)
 - [CRISPRessoPooled](./suite/pooled/tool.md)
+  - [Amplicons Mode](./suite/pooled/amplicons_mode.md)
+  - [Genome Mode](./suite/pooled/genome_mode.md)
+  - [Mixed Mode](./suite/pooled/mixed_mode.md)
   - [CRISPRessoPooled Parameters](./suite/pooled/parameters.md)
   - [CRISPRessoPooled Examples](./suite/pooled/examples.md)
 - [CRISPRessoWGS](./suite/wgs/tool.md)
@@ -21,8 +24,6 @@
 - [CRISPRessoCompare](./suite/compare/tool.md)
   - [CRISPRessoCompare Parameters](./suite/compare/parameters.md)
   - [CRISPRessoCompare Examples](./suite/compare/examples.md)
-- [CRISPRessoMeta](./suite/meta/tool.md)
-  - [CRISPRessoMeta Parameters](./suite/meta/parameters.md)
 - [CRISPRessoAggregate](./suite/aggregate/tool.md)
   - [CRISPRessoAggregate Examples](./suite/aggregate/examples.md)
 - [CRISPRessoPro](./suite/pro/tool.md)
