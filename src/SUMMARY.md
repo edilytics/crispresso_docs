@@ -13,6 +13,7 @@
   - [CRISPRessoBatch Parameters](./suite/batch/parameters.md)
   - [CRISPRessoBatch Examples](./suite/batch/examples.md)
 - [CRISPRessoPooled](./suite/pooled/tool.md)
+  - [Amplicons Mode](./suite/pooled/amplicons_mode.md)
   - [CRISPRessoPooled Parameters](./suite/pooled/parameters.md)
   - [CRISPRessoPooled Examples](./suite/pooled/examples.md)
 - [CRISPRessoWGS](./suite/wgs/tool.md)
