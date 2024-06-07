@@ -1,7 +1,7 @@
 # Summary
 
-[Installation](./installation.md)
 [About](./about.md)
+[Installation](./installation.md)
 
 # CRISPResso Suite
 
