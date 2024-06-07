@@ -21,8 +21,6 @@
 - [CRISPRessoCompare](./suite/compare/tool.md)
   - [CRISPRessoCompare Parameters](./suite/compare/parameters.md)
   - [CRISPRessoCompare Examples](./suite/compare/examples.md)
-- [CRISPRessoMeta](./suite/meta/tool.md)
-  - [CRISPRessoMeta Parameters](./suite/meta/parameters.md)
 - [CRISPRessoAggregate](./suite/aggregate/tool.md)
   - [CRISPRessoAggregate Examples](./suite/aggregate/examples.md)
 - [CRISPRessoPro](./suite/pro/tool.md)
