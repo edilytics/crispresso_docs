@@ -26,6 +26,7 @@ def create_tool_parameter_markdown(tool, sub_dict):
         for key, value in sub_dict.items():
             if value['help'] == 'SUPPRESS':
                 continue
+            value['help'] = value['help'].replace('R|', '')
             if 'name' in value:
                 name = f'{value["name"]}'
             else:
