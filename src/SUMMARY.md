@@ -8,6 +8,7 @@
 - [CRISPResso](./suite/core/tool.md)
   - [CRISPResso Parameters](./suite/core/parameters.md)
   - [CRISPResso Examples](./suite/core/examples.md)
+  - [CRISPResso Output](./suite/core/output.md)
   - [Guardrails](./suite/core/guardrails.md)
 - [CRISPRessoBatch](./suite/batch/tool.md)
   - [CRISPRessoBatch Parameters](./suite/batch/parameters.md)
