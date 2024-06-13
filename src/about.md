@@ -55,3 +55,12 @@ The preprocessed reads are then aligned to the reference sequence with a global 
 #### Visualization and analysis
 
 Finally, after analyzing the aligned reads, a set of informative graphs are generated, allowing for the quantification and visualization of the position and type of outcomes within the amplicon sequence.
+
+## How is CRISPResso2 different from CRISPResso?
+
+CRISPResso2 introduces four key innovations for the analysis of genome editing data:
+
+1. Comprehensive analysis of sequencing data from base editors. We have added additional analysis and visualization capabilities especially for experiments using base editors.
+2. Allele specific quantification of heterozygous references. If the targeted editing region has more than one allele, reads arising from each allele can be deconvoluted.
+3. A novel biologically-informed alignment algorithm. This algorithm incorporates knowledge about the mutations produced by gene editing tools to create more biologically-likely alignments.
+4. Ultra-fast processing time.
