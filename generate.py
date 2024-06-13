@@ -27,10 +27,16 @@ def create_tool_parameter_markdown(tool, sub_dict):
             if value['help'] == 'SUPPRESS':
                 continue
             value['help'] = value['help'].replace('R|', '')
+
             if 'name' in value:
                 name = f'{value["name"]}'
             else:
                 name = key.replace('_', ' ').title()
+
+            if value['keys'][0][0:2] != '--':
+                keys = f'{value["keys"][0]} (Positional Argument)'
+            else:
+                keys = ', '.join(value['keys'])
             if 'action' in value and value['action'] == 'store_true':
                 parameter_type = f"**Type**: `bool`"
                 default = f"**Default**: `False`"
@@ -43,7 +49,7 @@ def create_tool_parameter_markdown(tool, sub_dict):
             template_line = f'''
 ### {name}
 
-#### {', '.join(value["keys"])} {{ #{key} }}
+#### {keys} {{ #{key} }}
 
 **Help**: {value["help"]}
 
