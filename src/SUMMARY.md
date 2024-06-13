@@ -25,6 +25,8 @@
 - [CRISPRessoCompare](./suite/compare/tool.md)
   - [CRISPRessoCompare Parameters](./suite/compare/parameters.md)
   - [CRISPRessoCompare Examples](./suite/compare/examples.md)
+- [CRISPRessoPooledWGSCompare](./suite/pooledwgscompare/tool.md)
+  - [CRISPRessoPooledWGSCompare Examples](./suite/pooledwgscompare/examples.md)
 - [CRISPRessoAggregate](./suite/aggregate/tool.md)
   - [CRISPRessoAggregate Examples](./suite/aggregate/examples.md)
 - [CRISPRessoPro](./suite/pro/tool.md)
