@@ -28,6 +28,7 @@
 - [CRISPRessoAggregate](./suite/aggregate/tool.md)
   - [CRISPRessoAggregate Examples](./suite/aggregate/examples.md)
 - [CRISPRessoPro](./suite/pro/tool.md)
+- [Troubleshooting](./troubleshooting.md)
 
 ---
 
