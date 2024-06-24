@@ -2,6 +2,8 @@
 
 CRISPRessoCompare is a utility for the comparison of a pair of CRISPResso analyses. CRISPRessoCompare produces a summary of differences between two conditions, for example a CRISPR treated and an untreated control sample (see figure below). Informative plots are generated showing the differences in editing rates and localization within the reference amplicon,
 
+![Example figure for CRISPRessoCompare](1.Editing_comparison.png)
+
 ## CRISPRessoCompare Inputs
 
 To run CRISPRessoCompare you must provide:

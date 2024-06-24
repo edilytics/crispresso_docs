@@ -8,6 +8,7 @@
 - [CRISPResso](./suite/core/tool.md)
   - [CRISPResso Parameters](./suite/core/parameters.md)
   - [CRISPResso Examples](./suite/core/examples.md)
+  - [CRISPResso Output](./suite/core/output.md)
   - [Guardrails](./suite/core/guardrails.md)
 - [CRISPRessoBatch](./suite/batch/tool.md)
   - [CRISPRessoBatch Parameters](./suite/batch/parameters.md)
@@ -24,9 +25,12 @@
 - [CRISPRessoCompare](./suite/compare/tool.md)
   - [CRISPRessoCompare Parameters](./suite/compare/parameters.md)
   - [CRISPRessoCompare Examples](./suite/compare/examples.md)
+- [CRISPRessoPooledWGSCompare](./suite/pooledwgscompare/tool.md)
+  - [CRISPRessoPooledWGSCompare Examples](./suite/pooledwgscompare/examples.md)
 - [CRISPRessoAggregate](./suite/aggregate/tool.md)
   - [CRISPRessoAggregate Examples](./suite/aggregate/examples.md)
 - [CRISPRessoPro](./suite/pro/tool.md)
+- [Troubleshooting](./troubleshooting.md)
 
 ---
 

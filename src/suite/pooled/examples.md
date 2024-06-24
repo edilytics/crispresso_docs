@@ -85,18 +85,18 @@ The output of CRISPRessoPooled Genome mode consists of:
     list of all the regions discovered, one per line with the following
     information:
 
-- chr_id: chromosome of the region in the reference genome.
+    - chr_id: chromosome of the region in the reference genome.
 
-- bpstart: start coordinate of the region in the reference genome.
+    - bpstart: start coordinate of the region in the reference genome.
 
-- bpend: end coordinate of the region in the reference genome.
+    - bpend: end coordinate of the region in the reference genome.
 
-- fastq_file: location of the fastq.gz file containing the reads
-  mapped to the region.
+    - fastq_file: location of the fastq.gz file containing the reads
+    mapped to the region.
 
-- n_reads: number of reads mapped to the region.
+    - n_reads: number of reads mapped to the region.
 
-- sequence: the sequence, on the reference genome for the region.
+    - sequence: the sequence, on the reference genome for the region.
 
 1.  MAPPED_REGIONS (folder): this folder contains all the fastq.gz
     files for the discovered regions.
