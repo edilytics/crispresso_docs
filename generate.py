@@ -33,7 +33,7 @@ def create_tool_parameter_markdown(tool, sub_dict):
             else:
                 name = key.replace('_', ' ').title()
 
-            if value['keys'][0][0:2] != '--':
+            if value['keys'][0][0] != '-' and len(value['keys']) == 1:
                 keys = f'{value["keys"][0]} (Positional Argument)'
             else:
                 keys = ', '.join(value['keys'])
