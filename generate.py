@@ -73,7 +73,7 @@ def create_tool_short_usage_markdown(tool, sub_dict):
     :aria-expanded="open"
     aria-controls="usage-parameters"
     style="font-size: 2rem;"
-    x-text="`CRISPResso{tool} Usage ${{!open ? '(Show)' : '(Hide)'}}`"
+    x-text="`CRISPResso{tool} Parameter List ${{!open ? '(Show)' : '(Hide)'}}`"
   >CRISPResso{tool} Usage (Show/Hide)</button>
   <p x-show="open" id="usage-parameters">
     CRISPResso{tool}{' '.join(f'<a href="parameters.md#{key}"><code>‑‑{key}</code></a>' for key, value in sub_dict.items() if value['help'] != 'SUPPRESS')}
