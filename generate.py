@@ -67,13 +67,13 @@ def create_tool_short_usage_markdown(tool, sub_dict):
     with open(f'./src/suite/{tool.lower()}/short_usage.md', 'w') as fh:
         tool = tool if tool != "Core" else ""
         fh.write(f'''
-<div x-data="{{ open: false }}" style="margin-top: 4rem;">
+<div x-data="{{ open: false }}" style="margin-top: 2.5em;">
   <button
     @click="open = ! open"
     :aria-expanded="open"
     aria-controls="usage-parameters"
     style="font-size: 2rem;"
-    x-text="`CRISPResso{tool} Usage ${{!open ? '(Show)' : '(Hide)'}}`"
+    x-text="`CRISPResso{tool} Parameter List ${{!open ? '(Show)' : '(Hide)'}}`"
   >CRISPResso{tool} Usage (Show/Hide)</button>
   <p x-show="open" id="usage-parameters">
     CRISPResso{tool}{' '.join(f'<a href="parameters.md#{key}"><code>‑‑{key}</code></a>' for key, value in sub_dict.items() if value['help'] != 'SUPPRESS')}

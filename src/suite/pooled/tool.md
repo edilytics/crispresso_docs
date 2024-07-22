@@ -10,6 +10,10 @@ This tool can run in 3 different modes:
 - [Genome mode](genome_mode.md)
 - [Mixed mode (Amplicons + Genome)](mixed_mode.md)
 
-[^pooled]: Briefly, genomic DNA samples for pooled applications can be prepared by first amplifying the target regions for each gene/target of interest with regions of 150-400bp depending on the desired coverage. In a second round of PCR, with minimized cycle numbers, barcode and adaptors are added. With optimization, these two rounds of PCR can be merged into a single reaction. These reactions are then quantified, normalized, pooled, and undergo quality control before being sequenced.
+### [CRISPRessoPooled Parameters](parameters.md)
+
+### [CRISPRessoPooled Examples](examples.md)
 
 {{#include ./short_usage.md}}
+
+[^pooled]: Briefly, genomic DNA samples for pooled applications can be prepared by first amplifying the target regions for each gene/target of interest with regions of 150-400bp depending on the desired coverage. In a second round of PCR, with minimized cycle numbers, barcode and adaptors are added. With optimization, these two rounds of PCR can be merged into a single reaction. These reactions are then quantified, normalized, pooled, and undergo quality control before being sequenced.

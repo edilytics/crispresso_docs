@@ -26,4 +26,8 @@ A FASTA file containing the reference sequence used to align the reads and creat
 
 - `CODING_SEQUENCE` (OPTIONAL): Subsequence(s) of the genomic segment corresponding to coding sequences. If more than one, separate by commas and not spaces. If not available, enter NA.
 
+### [CRISPRessoWGS Parameters](parameters.md)
+
+### [CRISPRessoWGS Examples](examples.md)
+
 {{#include ./short_usage.md}}
