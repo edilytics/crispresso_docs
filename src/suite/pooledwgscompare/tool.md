@@ -6,3 +6,5 @@ To run CRISPRessoPooledWGSCompare you must provide:
 
 1. Two output folders generated with CRISPRessoPooled or CRISPRessoWGS using the same reference amplicon and settings but on different datasets.
 2. Optionally a name for each condition to use for the plots, and the name of the output folder
+
+### [CRISPRessoPooledWGSCompare Examples](examples.md)
