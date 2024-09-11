@@ -17,7 +17,7 @@ conda config --add channels conda-forge
 To install CRISPResso into the current conda environment, type:
 
 ```
-conda install CRISPResso
+conda install crispresso2
 ```
 
 Alternatively, to create a new environment named `crispresso2_env` with CRISPResso, type:
