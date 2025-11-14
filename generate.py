@@ -1,14 +1,16 @@
 import urllib.request
 import json
+import os
 
-def download_and_parse_args_json(json_url='https://raw.githubusercontent.com/pinellolab/CRISPResso2/master/CRISPResso2/args.json', json_file_name='args.json'):
+def download_and_parse_args_json(version, json_file_name='args.json'):
+    json_url = f'https://raw.githubusercontent.com/pinellolab/CRISPResso2/{version}/CRISPResso2/args.json'
     with urllib.request.urlopen(json_url) as fh:
         response = fh.read().decode('utf-8')
         return json.loads(response)
 
 
-def loop_over_args_json(args_dict):
-    args = download_and_parse_args_json()
+def loop_over_args_json(args_dict, version):
+    args = download_and_parse_args_json(version)
     for key, value in args.items():
         print(key, value)
 
@@ -20,10 +22,12 @@ def get_tool_dict(args_dict, tool_name):
             sub_dict[key] = value
     return sub_dict
 
-def create_tool_parameter_markdown(tool, sub_dict):
-    with open(f'./src/suite/{tool.lower()}/parameters.md', 'w') as fh:
-        fh.write(f'# CRISPResso{tool if tool != "Core" else ""} Parameters\n\n')
-        for key, value in sub_dict.items():
+
+def create_parameter_markdown(args_dict, version):
+    args = args_dict['CRISPResso_args']
+    with open(f'./{version}/src/parameters.md', 'w') as fh:
+        fh.write('# CRISPResso Suite Parameters\n\n')
+        for key, value in args.items():
             if value['help'] == 'SUPPRESS':
                 continue
             value['help'] = value['help'].replace('R|', '').replace('%%', '%')
@@ -46,6 +50,7 @@ def create_tool_parameter_markdown(tool, sub_dict):
             else:
                 parameter_type = f"**Type**: `{value['type']}`" if 'type' in value else ''
                 default = f"**Default**: `{value['default']}`" if 'default' in value and value['default'] else ''
+            tools = f"**Tools**: {', '.join(value['tools'])}" if 'tools' in value else ''
             template_line = f'''
 ### {name}
 
@@ -57,14 +62,17 @@ def create_tool_parameter_markdown(tool, sub_dict):
 
 {default}
 
----
+{tools}
 
 '''
             fh.write(template_line)
     return
 
-def create_tool_short_usage_markdown(tool, sub_dict):
-    with open(f'./src/suite/{tool.lower()}/short_usage.md', 'w') as fh:
+
+def create_tool_short_usage_markdown(version, tool, sub_dict):
+    directory_path = f'./{version}/src/{tool.lower()}'
+    os.makedirs(directory_path, exist_ok=True)
+    with open(f'./{version}/src/{tool.lower()}/short_usage.md', 'w') as fh:
         tool = tool if tool != "Core" else ""
         fh.write(f'''
 <div x-data="{{ open: false }}" style="margin-top: 2.5em;">
@@ -83,9 +91,12 @@ def create_tool_short_usage_markdown(tool, sub_dict):
 
 
 if __name__ == '__main__':
-    args_dict = download_and_parse_args_json()
-    tools = ['Core', 'Batch', 'Pooled', 'WGS', 'Compare', 'Meta']
-    for tool in tools:
-        sub_dict = get_tool_dict(args_dict, tool)
-        create_tool_parameter_markdown(tool, sub_dict)
-        create_tool_short_usage_markdown(tool, sub_dict)
+    for version in ['v2.3.0', 'v2.3.1', 'v2.3.2', 'v2.3.3']:
+        args_dict = download_and_parse_args_json(version)
+        #Create markdown for parameters (all tools) with which tool they apply to
+        create_parameter_markdown(args_dict, version)
+        #Create tool specific pages with the examples, usage, and parameters only for that tool
+        tools = ['Core', 'Batch', 'Pooled', 'WGS', 'Compare', 'Meta']
+        for tool in tools:
+            sub_dict = get_tool_dict(args_dict, tool)
+            create_tool_short_usage_markdown(version, tool, sub_dict)

@@ -1,6 +1,5 @@
 [book]
-authors = ["Edilytics"]
+authors = ["Snicker7"]
 language = "en"
-multilingual = false
 src = "src"
-title = "CRISPResso Documentation"
+title = "CRISPResso Docs"
