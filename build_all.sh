@@ -17,8 +17,10 @@ for version in v*/ latest; do
   mkdir -p "$version/theme"
 
   sed -E "
-    s/[[:space:]]selected(=[\"'][^\"']*[\"'])?//g;                    # remove existing selected
-    s|(value=\"/${version_name}/index.html\")|\1 selected|            # add selected to this version
+    # remove existing selected
+    s|[[:space:]]selected(=[\"'][^\"']*[\"'])?||g;
+    # add selected to this version
+    s|(value=\"/${version_name}/index.html\")|\1 selected|
   " ./index.hbs > "$version/theme/index.hbs"
 
   (cd "$version" && mdbook build)
