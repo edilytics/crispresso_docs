@@ -8,9 +8,9 @@ To run CRISPRessoWGS you must provide:
 
 A genome aligned BAM file. To align reads from a WGS experiment to the genome there are many options available, we suggest using either [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/) or [BWA](http://bio-bwa.sourceforge.net/).
 
-A FASTA file containing the reference sequence used to align the reads and create the BAM file (the reference files for the most common organism can be download from UCSC: <http://hgdownload.soe.ucsc.edu/downloads.html>. Download and uncompress only the file ending with `.fa.gz`, for example for the last version of the human genome download and uncompress the file `hg38.fa.gz`)
+A FASTA file containing the reference sequence used to align the reads and create the BAM file (the reference files for the most common organism can be download from UCSC: <http://hgdownload.soe.ucsc.edu/downloads.md>. Download and uncompress only the file ending with `.fa.gz`, for example for the last version of the human genome download and uncompress the file `hg38.fa.gz`)
 
-[Descriptions file (`--region_file`)](parameters.md#region-file) containing the coordinates of the regions to analyze and some additional information. In particular, this file is a tab delimited text file with up to 7 columns (4 required):
+[Descriptions file (`--region_file`)](../parameters.md#region-file) containing the coordinates of the regions to analyze and some additional information. In particular, this file is a tab delimited text file with up to 7 columns (4 required):
 
 - `chr_id`: chromosome of the region in the reference genome.
 
@@ -26,7 +26,7 @@ A FASTA file containing the reference sequence used to align the reads and creat
 
 - `CODING_SEQUENCE` (OPTIONAL): Subsequence(s) of the genomic segment corresponding to coding sequences. If more than one, separate by commas and not spaces. If not available, enter NA.
 
-### [CRISPRessoWGS Parameters](parameters.md)
+### [CRISPRessoWGS Parameters](../parameters.md)
 
 ### [CRISPRessoWGS Examples](examples.md)
 

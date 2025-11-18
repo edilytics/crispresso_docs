@@ -12,12 +12,12 @@ Briefly, CRISPResso:
 
 CRISPResso is a suite of complementary tools:
 
-- [CRISPResso](/suite/core/tool.md) - for analyzing and interpreting single experimental conditions on a single amplicon
-- [CRISPRessoBatch](/suite/batch/tool.md) - for analyzing and comparing multiple experimental conditions at the same site
-- [CRISPRessoPooled](/suite/pooled/tool.md) - for analyzing multiple amplicons from a pooled amplicon sequencing experiment
-- [CRISPRessoWGS](/suite/wgs/tool.md) - for analyzing specific sites in whole-genome sequencing samples
-- [CRISPRessoCompare](/suite/compare/tool.md) - for comparing editing between two samples (e.g., treated vs control)
-- [CRISPRessoAggregate](/suite/aggregate/tool.md) - for aggregating results from previously-run CRISPResso analyses
+- [CRISPResso](/latest/core/tool.md) - for analyzing and interpreting single experimental conditions on a single amplicon
+- [CRISPRessoBatch](/latest/batch/tool.md) - for analyzing and comparing multiple experimental conditions at the same site
+- [CRISPRessoPooled](/latest/pooled/tool.md) - for analyzing multiple amplicons from a pooled amplicon sequencing experiment
+- [CRISPRessoWGS](/latest/wgs/tool.md) - for analyzing specific sites in whole-genome sequencing samples
+- [CRISPRessoCompare](/latest/compare/tool.md) - for comparing editing between two samples (e.g., treated vs control)
+- [CRISPRessoAggregate](/latest/aggregate/tool.md) - for aggregating results from previously-run CRISPResso analyses
 
 ## How can you use CRISPResso?
 

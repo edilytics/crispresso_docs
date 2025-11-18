@@ -50,7 +50,8 @@ def create_parameter_markdown(args_dict, version):
             else:
                 parameter_type = f"**Type**: `{value['type']}`" if 'type' in value else ''
                 default = f"**Default**: `{value['default']}`" if 'default' in value and value['default'] else ''
-            tools = f"**Tools**: {', '.join(value['tools'])}" if 'tools' in value else ''
+            tool_list = [f"[{tool}](./{tool.lower()}/tool.md)" for tool in value['tools']]
+            tools = f"**Tools**: {', '.join(tool_list)}"
             template_line = f'''
 ### {name}
 
@@ -84,7 +85,7 @@ def create_tool_short_usage_markdown(version, tool, sub_dict):
     x-text="`CRISPResso{tool} Parameter List ${{!open ? '(Show)' : '(Hide)'}}`"
   >CRISPResso{tool} Usage (Show/Hide)</button>
   <p x-show="open" id="usage-parameters">
-    CRISPResso{tool}{' '.join(f'<a href="parameters.md#{key}"><code>‑‑{key}</code></a>' for key, value in sub_dict.items() if value['help'] != 'SUPPRESS')}
+    CRISPResso{tool}{' '.join(f'<a href="../parameters.md#{key}"><code>‑‑{key}</code></a>' for key, value in sub_dict.items() if value['help'] != 'SUPPRESS')}
   </p>
 </div>
 ''')

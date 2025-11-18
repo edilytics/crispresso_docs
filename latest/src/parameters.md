@@ -11,7 +11,7 @@
 
 
 
-**Tools**: Core, Pooled
+**Tools**: [Core](./core/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Fastq R2
@@ -24,7 +24,7 @@
 
 
 
-**Tools**: Core, Pooled
+**Tools**: [Core](./core/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Amplicon Sequence
@@ -37,7 +37,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Amplicon Name
@@ -50,7 +50,7 @@
 
 **Default**: `Reference`
 
-**Tools**: Core, Batch, Pooled
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Amplicon Min Alignment Score
@@ -63,7 +63,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Default Minimum Alignment Score
@@ -76,7 +76,7 @@
 
 **Default**: `60`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Expand Ambiguous Alignments
@@ -89,7 +89,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Assign Ambiguous Alignments To First Reference
@@ -102,7 +102,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Guide Seq
@@ -115,7 +115,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Guide Name
@@ -128,7 +128,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Flexiguide Seq
@@ -141,7 +141,7 @@
 
 **Default**: `None`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Flexiguide Homology
@@ -154,7 +154,7 @@
 
 **Default**: `80`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Flexiguide Name
@@ -167,7 +167,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Flexiguide Gap Open Penalty
@@ -180,7 +180,7 @@
 
 **Default**: `-20`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Flexiguide Gap Extend Penalty
@@ -193,7 +193,7 @@
 
 **Default**: `-2`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Discard Guide Positions Overhanging Amplicon Edge
@@ -206,7 +206,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Expected HDR Amplicon Sequence
@@ -219,7 +219,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Exon Specification Coding Sequence/s
@@ -232,7 +232,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Config File
@@ -245,7 +245,7 @@
 
 **Default**: `None`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Minimum Average Read Quality (phred33 Scale)
@@ -258,7 +258,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Minimum Single bp Quality (phred33 Scale)
@@ -271,7 +271,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Minimum bp Quality or N (phred33 Scale)
@@ -284,7 +284,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### File Prefix
@@ -297,7 +297,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Sample Name
@@ -310,7 +310,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Display Name
@@ -323,7 +323,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Suppress Amplicon Name Truncation
@@ -336,7 +336,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Output Folder
@@ -349,7 +349,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Verbosity
@@ -362,7 +362,7 @@
 
 **Default**: `3`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Split Interleaved Input
@@ -375,7 +375,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Trimming Adapter
@@ -388,7 +388,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Trimmomatic Command
@@ -401,7 +401,7 @@
 
 **Default**: `None`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Trimmomatic Options String
@@ -414,7 +414,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Flash Command
@@ -427,7 +427,7 @@
 
 **Default**: `None`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Fastp Command
@@ -440,7 +440,7 @@
 
 **Default**: `fastp`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### CRISPResso Merge
@@ -453,7 +453,7 @@
 
 **Default**: `False`
 
-**Tools**: Core
+**Tools**: [Core](./core/tool.md)
 
 
 ### Fastp Options String
@@ -466,7 +466,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Min Paired End Reads Overlap
@@ -479,7 +479,7 @@
 
 **Default**: `10`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Max Paired End Reads Overlap
@@ -492,7 +492,7 @@
 
 **Default**: `None`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Samtools Exclude Flags
@@ -505,7 +505,7 @@
 
 **Default**: `4`
 
-**Tools**: Pooled, WGS
+**Tools**: [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Samtools Exclude Flags Core
@@ -518,7 +518,7 @@
 
 **Default**: `0`
 
-**Tools**: Core
+**Tools**: [Core](./core/tool.md)
 
 
 ### Stringent Flash Merging
@@ -531,7 +531,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Quantification Window Size
@@ -544,7 +544,7 @@
 
 **Default**: `1`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Quantification Window Center
@@ -557,7 +557,7 @@
 
 **Default**: `-3`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Exclude bp From Left
@@ -570,7 +570,7 @@
 
 **Default**: `15`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Exclude bp From Right
@@ -583,7 +583,7 @@
 
 **Default**: `15`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Use Legacy Insertion Quantification
@@ -596,7 +596,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Ignore Substitutions
@@ -609,7 +609,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Ignore Insertions
@@ -622,7 +622,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Ignore Deletions
@@ -635,7 +635,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Discard Indel Reads
@@ -648,7 +648,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Needleman Wunsch Gap Open
@@ -661,7 +661,7 @@
 
 **Default**: `-20`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Needleman Wunsch Gap Extend
@@ -674,7 +674,7 @@
 
 **Default**: `-2`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Needleman Wunsch Gap Incentive
@@ -687,7 +687,7 @@
 
 **Default**: `1`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Needleman Wunsch Alignment Matrix Location
@@ -700,7 +700,7 @@
 
 **Default**: `EDNAFULL`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Plot Histogram Outliers
@@ -713,7 +713,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Plot Window Size
@@ -726,7 +726,7 @@
 
 **Default**: `20`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Min Frequency Alleles Around Cut To Plot
@@ -739,7 +739,7 @@
 
 **Default**: `0.2`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Expand Allele Plots By Quantification
@@ -752,7 +752,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Allele Plot Percentages Only for Assigned Reference
@@ -765,7 +765,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Quantification Window Coordinates
@@ -778,7 +778,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Annotate Wildtype Allele
@@ -791,7 +791,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Keep Intermediate
@@ -804,7 +804,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Dump
@@ -817,7 +817,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Write Detailed Allele Table
@@ -854,7 +854,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Fastq Output
@@ -867,7 +867,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Bam Output
@@ -880,7 +880,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Bowtie2 Index
@@ -893,7 +893,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Zip Output
@@ -906,7 +906,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Max Rows Alleles Around Cut To Plot
@@ -919,7 +919,7 @@
 
 **Default**: `50`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Suppress Report
@@ -932,7 +932,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Place Report In Output Folder
@@ -945,7 +945,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Suppress Plots
@@ -958,7 +958,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Base Editor Output
@@ -971,7 +971,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Conversion Nuc From
@@ -984,7 +984,7 @@
 
 **Default**: `C`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Conversion Nuc To
@@ -997,7 +997,7 @@
 
 **Default**: `T`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing Spacer Sequence
@@ -1010,7 +1010,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing Extension Sequence
@@ -1023,7 +1023,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing pegRNA Extension Quantification Window Size
@@ -1036,7 +1036,7 @@
 
 **Default**: `5`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing pegRNA Scaffold Sequence
@@ -1049,7 +1049,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing pegRNA Scaffold Min Match Length
@@ -1062,7 +1062,7 @@
 
 **Default**: `1`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing Nicking Guide Sequence
@@ -1075,7 +1075,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing Override Prime Edited Reference Sequence
@@ -1088,7 +1088,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Prime Editing Override Sequence Checks
@@ -1101,7 +1101,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### CRISPResso 1 Mode
@@ -1114,7 +1114,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### dsODN
@@ -1127,7 +1127,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Auto
@@ -1140,7 +1140,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Debug
@@ -1153,7 +1153,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### No Rerun
@@ -1166,7 +1166,7 @@
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Number of Processes
@@ -1179,7 +1179,7 @@
 
 **Default**: `1`
 
-**Tools**: Core, Batch, Pooled, WGS
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Bam Input
@@ -1192,7 +1192,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### BAM Chromosome Location
@@ -1205,7 +1205,7 @@
 
 
 
-**Tools**: Core, Batch, Pooled
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Batch Settings
@@ -1218,7 +1218,7 @@
 
 
 
-**Tools**: Batch
+**Tools**: [Batch](./batch/tool.md)
 
 
 ### Skip Failed
@@ -1231,7 +1231,7 @@
 
 **Default**: `False`
 
-**Tools**: Batch, Pooled, WGS
+**Tools**: [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
 ### Min Reads For Inclusion
@@ -1244,7 +1244,7 @@
 
 
 
-**Tools**: Batch
+**Tools**: [Batch](./batch/tool.md)
 
 
 ### Batch Output Folder
@@ -1257,7 +1257,7 @@
 
 
 
-**Tools**: Batch
+**Tools**: [Batch](./batch/tool.md)
 
 
 ### Suppress Batch Summary Plots
@@ -1270,7 +1270,7 @@
 
 **Default**: `False`
 
-**Tools**: Batch
+**Tools**: [Batch](./batch/tool.md)
 
 
 ### CRISPResso Command
@@ -1283,7 +1283,7 @@
 
 **Default**: `CRISPResso`
 
-**Tools**: Batch, Pooled, WGS, Meta
+**Tools**: [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Meta](./meta/tool.md)
 
 
 ### Amplicons File
@@ -1310,7 +1310,7 @@
 
 
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Gene Annotations
@@ -1323,7 +1323,7 @@
 
 
 
-**Tools**: WGS, Pooled
+**Tools**: [WGS](./wgs/tool.md), [Pooled](./pooled/tool.md)
 
 
 ### Bowtie2 Options String
@@ -1336,7 +1336,7 @@
 
 
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Use Legacy Bowtie2 Options String
@@ -1349,7 +1349,7 @@
 
 **Default**: `False`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Minimum Reads to Use Region
@@ -1362,7 +1362,7 @@
 
 **Default**: `1000`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Skip Reporting Problematic Regions
@@ -1375,7 +1375,7 @@
 
 **Default**: `False`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Compile Postrun References
@@ -1388,7 +1388,7 @@
 
 **Default**: `False`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Compile Postrun Reference Allele Cutoff
@@ -1401,7 +1401,7 @@
 
 **Default**: `30`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Alternate Alleles
@@ -1414,7 +1414,7 @@
 
 
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Limit Open Files For Demux
@@ -1427,7 +1427,7 @@
 
 **Default**: `False`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Aligned Pooled Bam
@@ -1440,7 +1440,7 @@
 
 
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Demultiplex Only At Amplicons
@@ -1453,7 +1453,7 @@
 
 **Default**: `False`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Demultiplex Genome Wide
@@ -1466,7 +1466,7 @@
 
 **Default**: `False`
 
-**Tools**: Pooled
+**Tools**: [Pooled](./pooled/tool.md)
 
 
 ### Bam File
@@ -1479,7 +1479,7 @@
 
 **Default**: `bam filename`
 
-**Tools**: WGS
+**Tools**: [WGS](./wgs/tool.md)
 
 
 ### Region File
@@ -1502,7 +1502,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 
 
-**Tools**: WGS
+**Tools**: [WGS](./wgs/tool.md)
 
 
 ### Reference File
@@ -1515,7 +1515,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 
 
-**Tools**: WGS
+**Tools**: [WGS](./wgs/tool.md)
 
 
 ### Minimum Reads to Use Region
@@ -1528,7 +1528,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 **Default**: `10`
 
-**Tools**: WGS
+**Tools**: [WGS](./wgs/tool.md)
 
 
 ### Crispresso Output Folder 1
@@ -1541,7 +1541,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 
 
-**Tools**: Compare
+**Tools**: [Compare](./compare/tool.md)
 
 
 ### Crispresso Output Folder 2
@@ -1554,7 +1554,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 
 
-**Tools**: Compare
+**Tools**: [Compare](./compare/tool.md)
 
 
 ### Sample 1 Name
@@ -1567,7 +1567,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 
 
-**Tools**: Compare
+**Tools**: [Compare](./compare/tool.md)
 
 
 ### Sample 2 Name
@@ -1580,7 +1580,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 
 
-**Tools**: Compare
+**Tools**: [Compare](./compare/tool.md)
 
 
 ### Reported Qvalue Cutoff
@@ -1593,7 +1593,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 **Default**: `0.05`
 
-**Tools**: Compare
+**Tools**: [Compare](./compare/tool.md)
 
 
 ### Disable Guardrails
@@ -1606,7 +1606,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Use Matplotlib
@@ -1619,7 +1619,7 @@ See CRISPResso --help for more details on these last 3 parameters
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 
 
 ### Halt On Plot Fail
@@ -1632,5 +1632,5 @@ See CRISPResso --help for more details on these last 3 parameters
 
 **Default**: `False`
 
-**Tools**: Core, Batch, Pooled, WGS, Compare
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
 

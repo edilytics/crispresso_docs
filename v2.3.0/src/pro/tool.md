@@ -2,7 +2,7 @@
 
 CRISPRessoPro is a Python package that extends the functionality of the CRISPResso suite of tools, offering additional features tailored for commercial users.
 
-While CRISPResso is an open-source tool available for free academic use, it is maintained and supported by a team of full-time developers. This support is made possible through licenses purchased by for-profit companies using CRISPResso. Please see the [license terms here](/license.html).
+While CRISPResso is an open-source tool available for free academic use, it is maintained and supported by a team of full-time developers. This support is made possible through licenses purchased by for-profit companies using CRISPResso. Please see the [license terms here](/license.md).
 
 Currently, CRISPRessoPro adds the following functionality:
 

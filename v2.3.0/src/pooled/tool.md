@@ -10,7 +10,7 @@ This tool can run in 3 different modes:
 - [Genome mode](genome_mode.md)
 - [Mixed mode (Amplicons + Genome)](mixed_mode.md)
 
-### [CRISPRessoPooled Parameters](parameters.md)
+### [CRISPRessoPooled Parameters](../parameters.md)
 
 ### [CRISPRessoPooled Examples](examples.md)
 
