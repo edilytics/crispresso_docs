@@ -6,6 +6,7 @@ echo "Building all mdBooks..."
 set -euo pipefail
 
 cp ./index.hbs ./theme/index.hbs
+cp ./favicon.png ./theme/favicon.png
 
 latest_version=$(ls -v | grep '^v[0-9]' | tail -n 1)
 cp -r ./$latest_version/* ./latest
@@ -15,6 +16,7 @@ for version in v*/ latest; do
 
   version_name=$(basename "$version")
   mkdir -p "$version/theme"
+  cp ./favicon.png "$version/theme/favicon.png"
 
   sed -E "
     # remove existing selected

@@ -34,7 +34,7 @@ CRISPResso can be used to analyze genome editing outcomes using cleaving nucleas
 
 ## CRISPResso processing
 
-![CRISPResso Schematic](https://raw.githubusercontent.com/pinellolab/CRISPResso2/master/crispresso_schematic.png "CRISPResso Schematic")
+![CRISPResso Schematic](./crispressotools.png "CRISPResso Schematic")
 
 #### Quality filtering
 
