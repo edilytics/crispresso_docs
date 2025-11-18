@@ -87,8 +87,9 @@ options_version_md=""
 options_version_md+="  <option value=\"\">-- Choose version --</option>\n"
 options_version_md+="  <option value=\"latest/index.html\">Latest</option>\n"
 
-for v in "${versions[@]}"; do
-    options_version_md+="  <option value=\"$v/index.html\">$v</option>\n"
+for ((i=${#versions[@]}-1; i>=0; i--)); do
+    v="${versions[i]}"
+    options_version_md+="  <option value=\"/$v/index.html\">$v</option>\n"
 done
 
 # Create list of <option> elements for index.hbs
@@ -96,7 +97,8 @@ options_index_hbs=""
 options_index_hbs+="                                <option value=\"/about.html\">Home</option>\n"
 options_index_hbs+="                                <option value=\"/latest/index.html\">Latest</option>\n"
 
-for v in "${versions[@]}"; do
+for ((i=${#versions[@]}-1; i>=0; i--)); do
+    v="${versions[i]}"
     options_index_hbs+="                                <option value=\"/$v/index.html\">$v</option>\n"
 done
 
