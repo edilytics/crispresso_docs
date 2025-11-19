@@ -5,8 +5,8 @@
     :aria-expanded="open"
     aria-controls="usage-parameters"
     style="font-size: 2rem;"
-    x-text="`CRISPRessoMeta Parameter List ${!open ? '(Show)' : '(Hide)'}`"
-  >CRISPRessoMeta Usage (Show/Hide)</button>
+    x-text="`CRISPRessoMeta Parameter List ${open ? '(Hide)' : '(Show)'}`"
+  ></button>
   <p x-show="open" id="usage-parameters">
     CRISPRessoMeta<a href="../parameters.md#crispresso_command"><code>‑‑crispresso_command</code></a>
   </p>

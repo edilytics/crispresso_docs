@@ -779,6 +779,28 @@ aria-label="Show hidden lines"></button>';
     });
 })();
 
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("toggle");
+  const panel = document.getElementById("usage-parameters");
+
+  if (!btn || !panel) return;
+
+  btn.addEventListener("click", () => {
+    const isOpen = panel.style.display !== "none";
+
+    if (isOpen) {
+      panel.style.display = "none";
+      btn.textContent = "CRISPResso Parameter List (Show)";
+      btn.setAttribute("aria-expanded", "false");
+    } else {
+      panel.style.display = "block";
+      btn.textContent = "CRISPResso Parameter List (Hide)";
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+
 (function controllMenu() {
     const menu = document.getElementById('menu-bar');
 
