@@ -1,3 +1,4 @@
+- [Changelog](./changelog.md)
 - [Parameters](./parameters.md)
 - [CRISPResso](./core/tool.md)
   - [CRISPResso Examples](./core/examples.md)

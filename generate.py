@@ -1,6 +1,9 @@
 import urllib.request
 import json
 import os
+import re
+
+VERSIONS = ['v2.3.0', 'v2.3.1', 'v2.3.2', 'v2.3.3']
 
 def download_and_parse_args_json(version, json_file_name='args.json'):
     json_url = f'https://raw.githubusercontent.com/pinellolab/CRISPResso2/{version}/CRISPResso2/args.json'
@@ -91,11 +94,47 @@ def create_tool_short_usage_markdown(version, tool, sub_dict):
 ''')
 
 
+def get_changelog():
+    #changelog_url = f'https://raw.githubusercontent.com/pinellolab/CRISPResso2/{version}/CHANGELOG.md'
+    changelog_url = 'https://raw.githubusercontent.com/edilytics/CRISPResso2/refs/heads/sam/changelog/CHANGELOG.md'
+    with urllib.request.urlopen(changelog_url) as fh:
+        response = fh.read().decode('utf-8')
+        return response
+
+
+def write_changelog(version, idx):
+    changelog = get_changelog()
+    previous_version = VERSIONS[idx - 1] if idx > 0 else "v2.2.14"
+    pattern = rf"^## ({re.escape(version)}\s+-.*)$"
+    prev_pattern = rf"^## ({re.escape(previous_version)}\s+-.*)$"
+
+    match = re.search(pattern, changelog, flags=re.MULTILINE)
+    if not match:
+        raise ValueError(f"Could not find version header for {version} in v2.3.3 changelog")
+
+    prev_match = re.search(prev_pattern, changelog, flags=re.MULTILINE)
+    if not prev_match:
+        raise ValueError(f"Could not find previous version header for {previous_version} in v2.3.3 changelog")
+    start_index = match.start()
+    end_index = prev_match.start()
+    trimmed = changelog[start_index:end_index]
+
+    changelog = "# Changelog\n\n" + trimmed
+    with open(f'./{version}/src/changelog.md', 'w') as fh:
+        fh.write(changelog)
+
+
 if __name__ == '__main__':
-    for version in ['v2.3.0', 'v2.3.1', 'v2.3.2', 'v2.3.3']:
+    for version_idx in range(len(VERSIONS)):
+        version = VERSIONS[version_idx]
         args_dict = download_and_parse_args_json(version)
         #Create markdown for parameters (all tools) with which tool they apply to
         create_parameter_markdown(args_dict, version)
+        #Create changelog markdown
+        changelog = get_changelog()
+        with open(f'./src/changelog.md', 'w') as fh:
+            fh.write(changelog)
+        write_changelog(version, version_idx)
         #Create tool specific pages with the examples, usage, and parameters only for that tool
         tools = ['Core', 'Batch', 'Pooled', 'WGS', 'Compare', 'Meta']
         for tool in tools:

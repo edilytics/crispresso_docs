@@ -1,6 +1,7 @@
 [About](./about.md)
 [Installation](./installation.md)
 [Troubleshooting](./troubleshooting.md)
+[Changelog](./changelog.md)
 [License](./license.md)
 [Cite](./cite.md)
 
