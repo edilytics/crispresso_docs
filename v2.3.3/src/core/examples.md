@@ -20,7 +20,7 @@ This should produce a folder called 'CRISPResso_on_nhej'. Open the file called C
 
 ### Example run: Multiple alleles
 
-Download the test dataset [allele_specific.fastq.gz](http://crispresso.pinellolab.partners.org/static/demo/allele_specific.fastq.gz) to your current directory. This is the first 25,000 sequences from a editing experiment targeting one allele. To analyze this experiment, run the following command:
+Download the test dataset [allele_specific.fastq.gz](http://crispresso.com/static/demo/allele_specific.fastq.gz) to your current directory. This is the first 25,000 sequences from a editing experiment targeting one allele. To analyze this experiment, run the following command:
 
 _Using Bioconda:_
 
@@ -38,7 +38,7 @@ This should produce a folder called 'CRISPResso_on_allele_specific'. Open the fi
 
 ### Example run: Base editing experiment
 
-Download the test dataset [base_editor.fastq.gz](http://crispresso.pinellolab.partners.org/static/demo/base_editor.fastq.gz) to your current directory. This is the first 25,000 sequences from an editing experiment performed at the EMX1 locus. To analyze this experiment, run the following command:
+Download the test dataset [base_editor.fastq.gz](http://crispresso.com/static/demo/base_editor.fastq.gz) to your current directory. This is the first 25,000 sequences from an editing experiment performed at the EMX1 locus. To analyze this experiment, run the following command:
 
 _Using Bioconda:_
 
