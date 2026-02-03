@@ -211,7 +211,7 @@
                         </button>
                     </div>
 
-                    <h1 class="menu-title">{{ book_title }}</h1>
+                    <h1 class="menu-title" data-pagefind-ignore>{{ book_title }}</h1>
                     
                     <div class="right-buttons" style="display: flex; margin-top: 1.25rem;">
                         <div class="version-select">
@@ -367,7 +367,7 @@
                 }
 
                 // Initialize Pagefind UI
-                new PagefindUI({
+                const pagefindOptions = {
                     element: "#pagefind-search",
                     bundlePath: bundlePath,
                     showSubResults: true,
@@ -375,7 +375,14 @@
                     translations: {
                         placeholder: "Search " + searchScope + "..."
                     }
-                });
+                };
+
+                // For global search, sort by version descending (newer versions first)
+                if (!versionMatch) {
+                    pagefindOptions.sort = { version: "desc" };
+                }
+
+                new PagefindUI(pagefindOptions);
 
                 // Handle search toggle button
                 const searchToggle = document.getElementById('search-toggle');
