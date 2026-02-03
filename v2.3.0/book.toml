@@ -3,3 +3,9 @@ authors = ["Snicker7"]
 language = "en"
 src = "src"
 title = "CRISPResso v2.3.0"
+
+[output.html]
+theme = "theme"
+
+[output.html.search]
+enable = false

@@ -46,6 +46,58 @@
         {{/each}}
         <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+        <!-- Pagefind Search -->
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+        <style>
+            /* Pagefind UI customization to match mdBook theme */
+            :root {
+                --pagefind-ui-scale: 0.9;
+                --pagefind-ui-primary: #3b82f6;
+                --pagefind-ui-text: var(--fg);
+                --pagefind-ui-background: var(--bg);
+                --pagefind-ui-border: var(--table-border-color);
+                --pagefind-ui-tag: var(--table-header-bg);
+                --pagefind-ui-border-width: 1px;
+                --pagefind-ui-border-radius: 4px;
+                --pagefind-ui-font: inherit;
+            }
+            #pagefind-container {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                padding: 20px;
+                overflow-y: auto;
+            }
+            #pagefind-container.active {
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+            }
+            #pagefind-container > div {
+                background: var(--bg);
+                padding: 20px;
+                border-radius: 8px;
+                width: 100%;
+                max-width: 700px;
+                margin-top: 50px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            .pagefind-ui__search-input {
+                background: var(--bg) !important;
+                color: var(--fg) !important;
+            }
+            .pagefind-ui__result-link {
+                color: var(--links) !important;
+            }
+            .pagefind-ui__result-excerpt {
+                color: var(--fg) !important;
+            }
+        </style>
 
         {{#if mathjax_support}}
         <!-- MathJax -->
@@ -57,9 +109,6 @@
             const path_to_root = "{{ path_to_root }}";
             const default_light_theme = "{{ default_theme }}";
             const default_dark_theme = "{{ preferred_dark_theme }}";
-        {{#if search_js}}
-            window.path_to_searchindex_js = "{{ resource "searchindex.js" }}";
-        {{/if}}
         </script>
         <!-- Start loading toc.js asap -->
         <script src="{{ resource "toc.js" }}"></script>
@@ -70,9 +119,7 @@
             <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
             <div>
                 <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
-                {{#if search_enabled}}
-                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
-                {{/if}}
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search</p>
                 <p>Press <kbd>?</kbd> to show this help</p>
                 <p>Press <kbd>Esc</kbd> to hide this help</p>
             </div>
@@ -159,15 +206,13 @@
                             <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
                         </ul>
-                        {{#if search_enabled}}
-                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="pagefind-container">
                             <i class="fa fa-search"></i>
                         </button>
-                        {{/if}}
                     </div>
 
-                    <h1 class="menu-title">{{ book_title }}</h1>
-                    
+                    <h1 class="menu-title" data-pagefind-ignore>{{ book_title }}</h1>
+
                     <div class="right-buttons" style="display: flex; margin-top: 1.25rem;">
                         <div class="version-select">
                             <select onchange="window.location=this.value">
@@ -183,23 +228,12 @@
                     </div>
                 </div>
 
-                {{#if search_enabled}}
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <div class="search-wrapper">
-                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
-                            <div class="spinner-wrapper">
-                                <i class="fa fa-spinner fa-spin"></i>
-                            </div>
-                        </div>
-                    </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
-                        </ul>
+                <!-- Pagefind Search Container -->
+                <div id="pagefind-container">
+                    <div>
+                        <div id="pagefind-search"></div>
                     </div>
                 </div>
-                {{/if}}
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
@@ -308,15 +342,87 @@
         <script src="{{ resource "theme-tomorrow_night.js" }}"></script>
         {{/if}}
 
-        {{#if search_js}}
-        <script src="{{ resource "elasticlunr.min.js" }}"></script>
-        <script src="{{ resource "mark.min.js" }}"></script>
-        <script src="{{ resource "searcher.js" }}"></script>
-        {{/if}}
-
         <script src="{{ resource "clipboard.min.js" }}"></script>
         <script src="{{ resource "highlight.js" }}"></script>
         <script src="{{ resource "book.js" }}"></script>
+
+        <!-- Pagefind Search -->
+        <script src="/pagefind/pagefind-ui.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Determine the correct bundle path based on current location
+                // Main site pages use global index, version pages use version-specific index
+                const path = window.location.pathname;
+                const versionMatch = path.match(/^\/(v[\d.]+|latest)\//);
+
+                let bundlePath, searchScope;
+                if (versionMatch) {
+                    // We're on a version page - use version-specific index
+                    bundlePath = '/' + versionMatch[1] + '/pagefind/';
+                    searchScope = versionMatch[1] === 'latest' ? 'latest version' : versionMatch[1];
+                } else {
+                    // We're on the main site - use global index
+                    bundlePath = '/pagefind/';
+                    searchScope = 'all versions';
+                }
+
+                // Initialize Pagefind UI
+                const pagefindOptions = {
+                    element: "#pagefind-search",
+                    bundlePath: bundlePath,
+                    showSubResults: true,
+                    showImages: false,
+                    translations: {
+                        placeholder: "Search " + searchScope + "..."
+                    }
+                };
+
+                // For global search, sort by version descending (newer versions first)
+                if (!versionMatch) {
+                    pagefindOptions.sort = { version: "desc" };
+                }
+
+                new PagefindUI(pagefindOptions);
+
+                // Handle search toggle button
+                const searchToggle = document.getElementById('search-toggle');
+                const pagefindContainer = document.getElementById('pagefind-container');
+
+                if (searchToggle && pagefindContainer) {
+                    searchToggle.addEventListener('click', function() {
+                        pagefindContainer.classList.toggle('active');
+                        if (pagefindContainer.classList.contains('active')) {
+                            // Focus the search input when opened
+                            const input = pagefindContainer.querySelector('input');
+                            if (input) input.focus();
+                        }
+                    });
+
+                    // Close on clicking outside the search box
+                    pagefindContainer.addEventListener('click', function(e) {
+                        if (e.target === pagefindContainer) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                    });
+
+                    // Close on Escape key
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && pagefindContainer.classList.contains('active')) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                        // Open search with '/' or 's' key (like mdbook)
+                        if ((e.key === '/' || e.key === 's' || e.key === 'S') &&
+                            !pagefindContainer.classList.contains('active') &&
+                            !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                            e.preventDefault();
+                            pagefindContainer.classList.add('active');
+                            const input = pagefindContainer.querySelector('input');
+                            if (input) input.focus();
+                        }
+                    });
+                }
+            });
+        </script>
 
         <!-- Custom JS scripts -->
         {{#each additional_js}}
