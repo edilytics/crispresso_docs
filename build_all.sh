@@ -25,7 +25,7 @@ for version in v*/ latest; do
     s|(value=\"/${version_name}/index.html\")|\1 selected|
   " ./index.hbs > "$version/theme/index.hbs"
 
-  (cd "$version" && mdbook build)
+  (cd "$version" && mdbook build && python -m pagefind --site book)
 done
 
 # 2. Build the meta book (landing page)
@@ -41,6 +41,6 @@ done
 
 # 4. Run Pagefind indexing
 echo "Running Pagefind indexing..."
-python3 pagefind_index.py --book-dir book
+python -m pagefind --site book
 
 echo "✅ All versions built and indexed into ./book/"
