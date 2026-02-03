@@ -76,7 +76,7 @@ def create_tool_short_usage_markdown(version, tool, sub_dict):
     with open(f'./{version}/src/{tool.lower()}/short_usage.md', 'w') as fh:
         tool = tool if tool != "Core" else ""
         fh.write(f'''
-<div x-data="{{ open: false }}" style="margin-top: 2.5em;">
+<div data-pagefind-ignore x-data="{{ open: false }}" style="margin-top: 2.5em;">
   <button
     @click="open = ! open"
     :aria-expanded="open"
