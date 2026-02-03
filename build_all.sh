@@ -39,4 +39,8 @@ for version in v*/ latest; do
   cp -r "$version/book" "book/$version"
 done
 
-echo "✅ All versions built into ./book/"
+# 4. Run Pagefind indexing
+echo "Running Pagefind indexing..."
+python3 pagefind_index.py --book-dir book
+
+echo "✅ All versions built and indexed into ./book/"

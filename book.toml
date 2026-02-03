@@ -4,6 +4,12 @@ language = "en"
 src = "src"
 title = "CRISPResso Docs"
 
+[output.html]
+theme = "theme"
+
+[output.html.search]
+enable = false
+
 [output.html.redirect]
 "/suite/aggregate/parameters.html" = "/latest/parameters.html"
 "/suite/batch/parameters.html" = "/latest/parameters.html"
