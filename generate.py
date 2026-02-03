@@ -95,8 +95,7 @@ def create_tool_short_usage_markdown(version, tool, sub_dict):
 
 
 def get_changelog():
-    #changelog_url = f'https://raw.githubusercontent.com/pinellolab/CRISPResso2/{version}/CHANGELOG.md'
-    changelog_url = 'https://raw.githubusercontent.com/edilytics/CRISPResso2/refs/heads/sam/changelog/CHANGELOG.md'
+    changelog_url = 'https://raw.githubusercontent.com/pinellolab/CRISPResso2/master/CHANGELOG.md'
     with urllib.request.urlopen(changelog_url) as fh:
         response = fh.read().decode('utf-8')
         return response
