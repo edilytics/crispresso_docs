@@ -5,6 +5,15 @@ echo "Building all mdBooks..."
 
 set -euo pipefail
 
+# Cross-platform sed in-place edit (macOS uses -i '', Linux uses -i)
+sedi() {
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    sed -i '' "$@"
+  else
+    sed -i "$@"
+  fi
+}
+
 # Function to configure Pagefind indexing on HTML files
 # Adds data-pagefind-body to content div and sets the title metadata
 # Usage: configure_pagefind <directory> <format> <version_label>
@@ -25,7 +34,7 @@ configure_pagefind() {
         meta_title="$page_title ($version_label)"
       fi
       # Add data-pagefind-body and title metadata to content div
-      sed -i '' "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\">|" "$file"
+      sedi "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\">|" "$file"
     fi
   done
 }
@@ -55,7 +64,7 @@ for version in v*/ latest; do
   # Exclude print.html and index.html from Pagefind indexing
   for file in "$version/book/print.html" "$version/book/index.html"; do
     if [ -f "$file" ]; then
-      sed -i '' 's/<body/<body data-pagefind-ignore="all"/' "$file"
+      sedi 's/<body/<body data-pagefind-ignore="all"/' "$file"
     fi
   done
 
@@ -79,12 +88,12 @@ done
 # 4. Exclude print.html, index.html, and entire latest/ directory from global Pagefind index
 echo "Marking files to exclude from global search..."
 find book -name "print.html" -o -name "index.html" | while read -r file; do
-  sed -i '' 's/<body/<body data-pagefind-ignore="all"/' "$file"
+  sedi 's/<body/<body data-pagefind-ignore="all"/' "$file"
 done
 
 # Exclude latest/ from global search (it's a duplicate of the most recent version)
 find book/latest -name "*.html" | while read -r file; do
-  sed -i '' 's/<body/<body data-pagefind-ignore="all"/' "$file"
+  sedi 's/<body/<body data-pagefind-ignore="all"/' "$file"
 done
 
 # 5. Update titles for global search to include version: "Page (version)"
@@ -103,7 +112,7 @@ for version in v*/; do
     if [ -n "$current_title" ]; then
       new_title="$current_title ($version_name)"
       # Add title and sort value
-      sed -i '' "s|data-pagefind-meta=\"title:[^\"]*\"|data-pagefind-meta=\"title:$new_title\" data-pagefind-sort=\"version:$version_num\"|" "$file"
+      sedi "s|data-pagefind-meta=\"title:[^\"]*\"|data-pagefind-meta=\"title:$new_title\" data-pagefind-sort=\"version:$version_num\"|" "$file"
     fi
   done
 done
