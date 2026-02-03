@@ -1,4 +1,7 @@
 book
+__pycache__/
+*.pyc
+
 src/suite/core/parameters.md
 src/suite/batch/parameters.md
 src/suite/pooled/parameters.md

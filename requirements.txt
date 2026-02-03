@@ -1,0 +1,2 @@
+# Python dependencies for CRISPResso documentation
+pagefind[extended]>=1.0.0

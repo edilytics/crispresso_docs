@@ -1,5 +1,5 @@
 
-<div x-data="{ open: false }" style="margin-top: 2.5em;">
+<div data-pagefind-ignore x-data="{ open: false }" style="margin-top: 2.5em;">
   <button
     @click="open = ! open"
     :aria-expanded="open"
