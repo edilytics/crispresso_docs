@@ -33,8 +33,17 @@ configure_pagefind() {
       else
         meta_title="$page_title ($version_label)"
       fi
-      # Add data-pagefind-body and title metadata to content div
-      sedi "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\">|" "$file"
+
+      # Boost parameters.html to rank higher in search results
+      boost_attr=""
+      if [[ "$file" == *"/parameters.html" ]]; then
+        boost_attr=" data-pagefind-weight=\"6\""
+      elif [[ "$file" == *"/examples.html" ]]; then
+        boost_attr=" data-pagefind-weight=\"0.5\""
+      fi
+
+      # Add data-pagefind-body, title metadata, and optional boost to content div
+      sedi "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\"$boost_attr>|" "$file"
     fi
   done
 }
