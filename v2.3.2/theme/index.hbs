@@ -376,10 +376,8 @@
                         placeholder: "Search " + searchScope + "..."
                     },
                     ranking: {
-                        // Boost pages with more occurrences of search term
-                        termFrequency: 2.0,
-                        // Give more weight to content weights (data-pagefind-weight)
-                        pageWeight: 1.5
+                        // Higher termSaturation allows pages with many term occurrences to rank higher
+                        termSaturation: 2.0
                     }
                 };
 
