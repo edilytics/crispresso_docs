@@ -212,7 +212,7 @@
                     </div>
 
                     <h1 class="menu-title" data-pagefind-ignore>{{ book_title }}</h1>
-
+                    
                     <div class="right-buttons" style="display: flex; margin-top: 1.25rem;">
                         <div class="version-select">
                             <select onchange="window.location=this.value">
@@ -374,6 +374,12 @@
                     showImages: false,
                     translations: {
                         placeholder: "Search " + searchScope + "..."
+                    },
+                    ranking: {
+                        // Boost pages with more occurrences of search term
+                        termFrequency: 2.0,
+                        // Give more weight to content weights (data-pagefind-weight)
+                        pageWeight: 1.5
                     }
                 };
 
