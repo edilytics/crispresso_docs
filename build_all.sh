@@ -33,8 +33,10 @@ configure_pagefind() {
       else
         meta_title="$page_title ($version_label)"
       fi
+
       # Add data-pagefind-body and title metadata to content div
       sedi "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\">|" "$file"
+
     fi
   done
 }
