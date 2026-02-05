@@ -37,6 +37,10 @@ configure_pagefind() {
       # Add data-pagefind-body and title metadata to content div
       sedi "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\">|" "$file"
 
+      # Add filter for parameters pages
+      if [[ "$file" == *"/parameters.html" ]]; then
+        sedi 's|data-pagefind-body|data-pagefind-body data-pagefind-filter="type:parameter"|' "$file"
+      fi
     fi
   done
 }
@@ -51,9 +55,12 @@ for version in v*/ latest; do
   echo "Building $version ..."
 
   version_name=$(basename "$version")
-  mkdir -p "$version/theme"
-  cp ./favicon.png "$version/theme/favicon.png"
+  
+  # Copy entire canonical theme to version directory
+  rm -rf "$version/theme"
+  cp -r ./theme "$version/theme"
 
+  # Set correct version as selected in dropdown
   sed -E "
     # remove existing selected
     s|[[:space:]]selected(=[\"'][^\"']*[\"'])?||g;
