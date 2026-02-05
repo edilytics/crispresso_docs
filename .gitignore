@@ -2,6 +2,10 @@ book
 __pycache__/
 *.pyc
 
+# Version-specific themes are generated at build time from root theme/
+v*/theme/
+latest/theme/
+
 src/suite/core/parameters.md
 src/suite/batch/parameters.md
 src/suite/pooled/parameters.md
@@ -16,3 +20,4 @@ src/suite/wgs/short_usage.md
 src/suite/compare/short_usage.md
 src/suite/meta/short_usage.md
 src/suite/aggregate/short_usage.md
+theme/index.hbs

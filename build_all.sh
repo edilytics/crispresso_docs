@@ -55,9 +55,12 @@ for version in v*/ latest; do
   echo "Building $version ..."
 
   version_name=$(basename "$version")
-  mkdir -p "$version/theme"
-  cp ./favicon.png "$version/theme/favicon.png"
+  
+  # Copy entire canonical theme to version directory
+  rm -rf "$version/theme"
+  cp -r ./theme "$version/theme"
 
+  # Set correct version as selected in dropdown
   sed -E "
     # remove existing selected
     s|[[:space:]]selected(=[\"'][^\"']*[\"'])?||g;
