@@ -167,9 +167,15 @@
                 padding: 0.25rem 0;
                 font-size: 0.85rem;
                 color: var(--fg);
+                cursor: pointer;
             }
-            .examples-toggle input {
-                margin: 0;
+            .examples-toggle input[type="checkbox"] {
+                -webkit-appearance: checkbox !important;
+                appearance: checkbox !important;
+                width: 14px !important;
+                height: 14px !important;
+                margin: 0 !important;
+                cursor: pointer;
             }
             /* Hide example results by default */
             .pagefind-ui__result.is-example {
