@@ -155,6 +155,13 @@
             .pagefind-ui__filter-group-label {
                 display: none !important;
             }
+            /* Hide example results by default */
+            .pagefind-ui__result.is-example {
+                display: none !important;
+            }
+            .show-examples .pagefind-ui__result.is-example {
+                display: flex !important;
+            }
             /* Compact message and results */
             .pagefind-ui__message {
                 padding: 0.5rem 0 !important;
@@ -460,7 +467,9 @@
                     ranking: {
                         // Higher termSaturation allows pages with many term occurrences to rank higher
                         termSaturation: 2.0
-                    }
+                    },
+                    // Filters will be set programmatically to exclude examples
+                    filters: {}
                 };
 
                 // For global search, sort by version descending (newer versions first)
@@ -469,6 +478,32 @@
                 }
 
                 new PagefindUI(pagefindOptions);
+
+                // Hide example results by default, show when checkbox is checked
+                const searchContainer = document.getElementById('pagefind-search');
+                const markExamples = function() {
+                    searchContainer.querySelectorAll('.pagefind-ui__result').forEach(function(result) {
+                        const title = result.querySelector('.pagefind-ui__result-link');
+                        if (title && title.textContent.toLowerCase().includes('example')) {
+                            result.classList.add('is-example');
+                        }
+                    });
+                };
+                
+                // Watch for results and mark examples
+                const resultsObserver = new MutationObserver(markExamples);
+                resultsObserver.observe(searchContainer, { childList: true, subtree: true });
+                
+                // Toggle examples visibility when checkbox is clicked
+                searchContainer.addEventListener('change', function(e) {
+                    if (e.target.classList.contains('pagefind-ui__filter-checkbox') && e.target.value === 'example') {
+                        if (e.target.checked) {
+                            searchContainer.classList.add('show-examples');
+                        } else {
+                            searchContainer.classList.remove('show-examples');
+                        }
+                    }
+                });
 
                 // Handle search toggle button
                 const searchToggle = document.getElementById('search-toggle');
