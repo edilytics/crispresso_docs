@@ -97,63 +97,16 @@
             .pagefind-ui__result-excerpt {
                 color: var(--fg) !important;
             }
-            /* Make filter appear as row below search box, above results */
+            /* Layout for search drawer */
             .pagefind-ui__drawer {
                 display: flex !important;
                 flex-direction: column !important;
                 gap: 0.5rem !important;
             }
-            .pagefind-ui__filter-panel {
-                width: 100% !important;
-                max-width: none !important;
-                margin-bottom: 0rem !important;
-                padding: 0 !important;
-            }
-            .pagefind-ui__filter-block {
-                margin: 0 !important;
-                padding: 0 !important;
-            }
             .pagefind-ui__results-area {
                 width: 100% !important;
                 margin-top: 0 !important;
                 padding-top: 0 !important;
-            }
-            /* Compact Type filter box */
-            .pagefind-ui__filter-panel {
-                margin-bottom: 0.25rem !important;
-                padding: 0 !important;
-            }
-            .pagefind-ui__filter-block {
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .pagefind-ui__filter-group {
-                padding: 0.25rem 0 0 0 !important;
-                margin: 0 !important;
-            }
-            .pagefind-ui__filter-name {
-                font-size: 0 !important;
-                padding: 0.1rem 0 !important;
-                margin: 0 !important;
-            }
-            .pagefind-ui__filter-name::before {
-                content: "Filter";
-                font-size: calc(18px * var(--pagefind-ui-scale));
-            }
-            .pagefind-ui__filter-value {
-                font-size: 0.7em !important;
-                padding: 0.1rem 0.25rem !important;
-                margin: 0 !important;
-                line-height: 1.1 !important;
-            }
-            .pagefind-ui__filter-checkbox {
-                width: 10px !important;
-                height: 10px !important;
-                margin-right: 4px !important;
-            }
-            .pagefind-ui__filter-panel-label,
-            .pagefind-ui__filter-group-label {
-                display: none !important;
             }
             /* Hide Pagefind's filter UI - we use our own toggle */
             .pagefind-ui__filter-panel {
@@ -489,9 +442,7 @@
                     ranking: {
                         // Higher termSaturation allows pages with many term occurrences to rank higher
                         termSaturation: 2.0
-                    },
-                    // Filters will be set programmatically to exclude examples
-                    filters: {}
+                    }
                 };
 
                 // For global search, sort by version descending (newer versions first)
