@@ -574,9 +574,10 @@ html:not(.sidebar-resizing) .sidebar {
 }
 .chapter li a {
     display: block;
-    padding: 0;
+    padding: .2rem 0;
     text-decoration: none;
     color: var(--sidebar-fg);
+    font-size: 1.65rem;
 }
 
 .chapter li a:hover {

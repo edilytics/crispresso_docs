@@ -21,3 +21,6 @@ src/suite/compare/short_usage.md
 src/suite/meta/short_usage.md
 src/suite/aggregate/short_usage.md
 theme/index.hbs
+.DS_Store
+test-results/
+src/suite/

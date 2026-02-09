@@ -82,6 +82,7 @@
                 background: var(--bg);
                 padding: 20px;
                 border-radius: 8px;
+                overflow: hidden;
                 width: 100%;
                 max-width: 700px;
                 margin-top: 50px;
@@ -96,64 +97,48 @@
             }
             .pagefind-ui__result-excerpt {
                 color: var(--fg) !important;
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
             }
-            /* Make filter appear as row below search box, above results */
+            /* Layout for search drawer */
             .pagefind-ui__drawer {
                 display: flex !important;
                 flex-direction: column !important;
                 gap: 0.5rem !important;
-            }
-            .pagefind-ui__filter-panel {
-                width: 100% !important;
-                max-width: none !important;
-                margin-bottom: 0rem !important;
-                padding: 0 !important;
-            }
-            .pagefind-ui__filter-block {
-                margin: 0 !important;
-                padding: 0 !important;
             }
             .pagefind-ui__results-area {
                 width: 100% !important;
                 margin-top: 0 !important;
                 padding-top: 0 !important;
             }
-            /* Compact Type filter box */
+            /* Hide Pagefind's filter UI - we use our own toggle */
             .pagefind-ui__filter-panel {
-                margin-bottom: 0.25rem !important;
-                padding: 0 !important;
-            }
-            .pagefind-ui__filter-block {
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .pagefind-ui__filter-group {
-                padding: 0.25rem 0 0 0 !important;
-                margin: 0 !important;
-            }
-            .pagefind-ui__filter-name {
-                font-size: 0 !important;
-                padding: 0.1rem 0 !important;
-                margin: 0 !important;
-            }
-            .pagefind-ui__filter-name::before {
-                content: "Filter";
-                font-size: calc(18px * var(--pagefind-ui-scale));
-            }
-            .pagefind-ui__filter-value {
-                font-size: 0.7em !important;
-                padding: 0.1rem 0.25rem !important;
-                margin: 0 !important;
-                line-height: 1.1 !important;
-            }
-            .pagefind-ui__filter-checkbox {
-                width: 10px !important;
-                height: 10px !important;
-                margin-right: 4px !important;
-            }
-            .pagefind-ui__filter-panel-label,
-            .pagefind-ui__filter-group-label {
                 display: none !important;
+            }
+            /* Custom examples toggle */
+            .examples-toggle {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 0;
+                font-size: calc(16px * var(--pagefind-ui-scale));
+                color: var(--fg);
+                cursor: pointer;
+            }
+            .examples-toggle input[type="checkbox"] {
+                -webkit-appearance: checkbox !important;
+                appearance: checkbox !important;
+                width: 14px !important;
+                height: 14px !important;
+                margin: 0 !important;
+                cursor: pointer;
+            }
+            /* Hide example results by default */
+            .pagefind-ui__result.is-example {
+                display: none !important;
+            }
+            .show-examples .pagefind-ui__result.is-example {
+                display: flex !important;
             }
             /* Compact message and results */
             .pagefind-ui__message {
@@ -470,6 +455,50 @@
 
                 new PagefindUI(pagefindOptions);
 
+                // Custom "Show examples" toggle
+                const searchContainer = document.getElementById('pagefind-search');
+
+                // Add custom toggle after search input appears
+                const addToggle = function() {
+                    if (searchContainer.querySelector('.examples-toggle')) return;
+                    const drawer = searchContainer.querySelector('.pagefind-ui__drawer');
+                    if (drawer) {
+                        const toggle = document.createElement('label');
+                        toggle.className = 'examples-toggle';
+                        toggle.innerHTML = '<input type="checkbox" id="show-examples-toggle">Include Example Pages in Results';
+                        drawer.insertBefore(toggle, drawer.firstChild);
+
+                        toggle.querySelector('input').addEventListener('change', function(e) {
+                            if (e.target.checked) {
+                                searchContainer.classList.add('show-examples');
+                            } else {
+                                searchContainer.classList.remove('show-examples');
+                            }
+                        });
+                    }
+                };
+
+                // Mark example results based on title (only process results with loaded titles)
+                const markExamples = function() {
+                    searchContainer.querySelectorAll('.pagefind-ui__result:not(.example-checked)').forEach(function(result) {
+                        const title = result.querySelector('.pagefind-ui__result-link');
+                        // Only mark as checked once title text is loaded
+                        if (title && title.textContent.trim()) {
+                            result.classList.add('example-checked');
+                            if (title.textContent.toLowerCase().includes('example')) {
+                                result.classList.add('is-example');
+                            }
+                        }
+                    });
+                };
+
+                // Watch for UI changes
+                const observer = new MutationObserver(function() {
+                    addToggle();
+                    markExamples();
+                });
+                observer.observe(searchContainer, { childList: true, subtree: true });
+
                 // Handle search toggle button
                 const searchToggle = document.getElementById('search-toggle');
                 const pagefindContainer = document.getElementById('pagefind-container');
@@ -487,6 +516,13 @@
                     // Close on clicking outside the search box
                     pagefindContainer.addEventListener('click', function(e) {
                         if (e.target === pagefindContainer) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                    });
+
+                    // Close when clicking on a search result link
+                    pagefindContainer.addEventListener('click', function(e) {
+                        if (e.target.tagName === 'A' || e.target.closest('a')) {
                             pagefindContainer.classList.remove('active');
                         }
                     });
