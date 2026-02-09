@@ -59,7 +59,7 @@ for version in v*/ latest; do
   echo "Building $version ..."
 
   version_name=$(basename "$version")
-  
+
   # Copy entire canonical theme to version directory
   rm -rf "$version/theme"
   cp -r ./theme "$version/theme"
