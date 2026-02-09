@@ -475,12 +475,16 @@
                     }
                 };
 
-                // Mark example results based on title
+                // Mark example results based on title (only process results with loaded titles)
                 const markExamples = function() {
-                    searchContainer.querySelectorAll('.pagefind-ui__result').forEach(function(result) {
+                    searchContainer.querySelectorAll('.pagefind-ui__result:not(.example-checked)').forEach(function(result) {
                         const title = result.querySelector('.pagefind-ui__result-link');
-                        if (title && title.textContent.toLowerCase().includes('example')) {
-                            result.classList.add('is-example');
+                        // Only mark as checked once title text is loaded
+                        if (title && title.textContent.trim()) {
+                            result.classList.add('example-checked');
+                            if (title.textContent.toLowerCase().includes('example')) {
+                                result.classList.add('is-example');
+                            }
                         }
                     });
                 };
