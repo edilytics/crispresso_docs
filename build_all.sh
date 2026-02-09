@@ -37,10 +37,7 @@ configure_pagefind() {
       # Add data-pagefind-body and title metadata to content div
       sedi "s|<div id=\"content\" class=\"content\">|<div id=\"content\" class=\"content\" data-pagefind-body data-pagefind-meta=\"title:$meta_title\">|" "$file"
 
-      # Add filter for parameters pages
-      if [[ "$file" == *"/parameters.html" ]]; then
-        sedi 's|data-pagefind-body|data-pagefind-body data-pagefind-filter="type:parameter"|' "$file"
-      fi
+
     fi
   done
 }
