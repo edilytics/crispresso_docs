@@ -79,9 +79,6 @@ echo "Done!"
 
 echo "Generating dropdown options..."
 
-# Most recent version is the last in the sorted array
-latest="${versions[-1]}"
-
 # Create list of <option> elements for version.md
 options_version_md=""
 options_version_md+="  <option value=\"\">-- Choose version --</option>\n"
