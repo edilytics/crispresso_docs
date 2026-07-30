@@ -235,6 +235,19 @@
 **Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 
 
+### Coding Seq Name
+
+#### --coding_seq_name { #coding_seq_name }
+
+**Help**: Name(s) for the coding sequence(s) provided with --coding_seq. If more than one, separate by commas. If not provided, coding sequences will be identified by their index (0, 1, 2, ...).
+
+**Type**: `str`
+
+
+
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
+
+
 ### Config File
 
 #### --config_file { #config_file }
@@ -1296,6 +1309,7 @@
   - guide_seq (OPTIONAL):  sgRNA sequence used for this amplicon without the PAM sequence. Multiple guides can be given separated by commas and not spaces.
   - expected_hdr_amplicon_seq (OPTIONAL): expected amplicon sequence in case of HDR.
   - coding_seq (OPTIONAL): Subsequence(s) of the amplicon corresponding to coding sequences. If more than one separate them by commas and not spaces.
+  - coding_seq_name (OPTIONAL): Name(s) for the coding sequence(s). If more than one, separate by commas. If not provided, coding sequences will be identified by their index (0, 1, 2, ...).
   - prime_editing_pegRNA_spacer_seq (OPTIONAL): pegRNA spacer sgRNA sequence used in prime editing. The spacer should not include the PAM sequence. The sequence should be given in the RNA 5'->3' order, so for Cas9, the PAM would be on the right side of the given sequence.
   - prime_editing_nicking_guide_seq (OPTIONAL): Nicking sgRNA sequence used in prime editing. The sgRNA should not include the PAM sequence. The sequence should be given in the RNA 5'->3' order, so for Cas9, the PAM would be on the right side of the sequence.
   - prime_editing_pegRNA_extension_seq (OPTIONAL): Extension sequence used in prime editing. The sequence should be given in the RNA 5'->3' order, such that the sequence starts with the RT template including the edit, followed by the Primer-binding site (PBS).
@@ -1496,7 +1510,8 @@ The optional columns are:
   - guide_seq
   - expected_hdr_amplicon_seq
   - coding_seq
-See CRISPResso --help for more details on these last 3 parameters
+  - coding_seq_name
+See CRISPResso --help for more details on these last 4 parameters
 
 **Type**: `str`
 
@@ -1633,4 +1648,56 @@ See CRISPResso --help for more details on these last 3 parameters
 **Default**: `False`
 
 **Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md), [Compare](./compare/tool.md)
+
+
+### Vcf Output
+
+#### --vcf_output { #vcf_output }
+
+**Help**: Generate a VCF file that contains the edits that occur within the quantification window(s). This parameter requires `--amplicon_coordinates` to be provided. Note: this implicitly enables `--write_detailed_allele_table`.
+
+**Type**: `bool`
+
+**Default**: `False`
+
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
+
+
+### Amplicon Coordinates
+
+#### --amplicon_coordinates { #amplicon_coordinates }
+
+**Help**: Comma separated chromosome name and positions of the leftmost base of the amplicon sequence(s) in the reference genome. This is used to generate the VCF file. Ex: 'chr19:14039,chr18:430', where chr19 will be in the CHROM VCF column and 14039 is the position of the leftmost basepair of the first amplicon and chr18 will be in the CHROM VCF column and 430 is the position of the leftmost basepair of the second amplicon. When multiple coordinates are provided, the order corresponds to the order of the amplicons.
+
+**Type**: `str`
+
+
+
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
+
+
+### Base Editor Consider Changes Outside Qw
+
+#### --base_editor_consider_changes_outside_qw { #base_editor_consider_changes_outside_qw }
+
+**Help**: Consider changes outside of the quantification window for the base editor substitution co-occurences plot. If this flag is not set, only reads with changes in the quantification window are considered for analysis in the plot.
+
+**Type**: `bool`
+
+**Default**: `False`
+
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
+
+
+### Base Editor Target Ref Skip Allele Count
+
+#### --base_editor_target_ref_skip_allele_count { #base_editor_target_ref_skip_allele_count }
+
+**Help**: Number of alleles in the allele table to skip before assigning target reference sequence in the base editor substitution co-occurences plot. This is useful when the most-frequent allele is not the target allele.
+
+**Type**: `int`
+
+
+
+**Tools**: [Core](./core/tool.md), [Batch](./batch/tool.md), [Pooled](./pooled/tool.md), [WGS](./wgs/tool.md)
 

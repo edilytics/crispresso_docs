@@ -3,7 +3,7 @@ import json
 import os
 import re
 
-VERSIONS = ['v2.3.0', 'v2.3.1', 'v2.3.2', 'v2.3.3']
+VERSIONS = ['v2.3.0', 'v2.3.1', 'v2.3.2', 'v2.3.3', 'v2.3.4']
 
 def download_and_parse_args_json(version, json_file_name='args.json'):
     json_url = f'https://raw.githubusercontent.com/pinellolab/CRISPResso2/{version}/CRISPResso2/args.json'
