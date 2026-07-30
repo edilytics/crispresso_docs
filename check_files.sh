@@ -79,9 +79,6 @@ echo "Done!"
 
 echo "Generating dropdown options..."
 
-# Most recent version is the last in the sorted array
-latest="${versions[-1]}"
-
 # Create list of <option> elements for version.md
 options_version_md=""
 options_version_md+="  <option value=\"\">-- Choose version --</option>\n"
@@ -135,6 +132,42 @@ if [ -f "$index_hbs_file" ]; then
     mv "$index_hbs_file.tmp" "$index_hbs_file"
 else
     echo "WARNING: $index_hbs_file not found."
+fi
+
+# Create placeholder src/<version>/index.html pages for the meta-book sidebar.
+# SUMMARY.md links each version to ./<version>/index.html; mdbook needs the file to exist.
+for v in "${versions[@]}"; do
+    if [ ! -e "src/$v/index.html" ]; then
+        echo "Creating placeholder src/$v/index.html"
+        mkdir -p "src/$v"
+        echo "# $v" > "src/$v/index.html"
+    fi
+done
+
+# Patch src/SUMMARY.md: regenerate the per-version sidebar links (newest first)
+# that follow the [Latest] entry.
+summary_file="src/SUMMARY.md"
+
+if [ -f "$summary_file" ]; then
+    echo "Updating $summary_file"
+
+    options_summary_md=""
+    for ((i=${#versions[@]}-1; i>=0; i--)); do
+        v="${versions[i]}"
+        options_summary_md+="[$v](./$v/index.html)\n"
+    done
+
+    awk -v repl="$options_summary_md" '
+        /^\[v[0-9]/ {
+            if (!done) { printf "%s", repl; done=1 }
+            next
+        }
+        { print }
+    ' "$summary_file" > "$summary_file.tmp"
+
+    mv "$summary_file.tmp" "$summary_file"
+else
+    echo "WARNING: $summary_file not found."
 fi
 
 echo "Done."
