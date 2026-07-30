@@ -95,7 +95,7 @@ def create_tool_short_usage_markdown(version, tool, sub_dict):
 
 
 def get_changelog():
-    changelog_url = 'https://raw.githubusercontent.com/pinellolab/CRISPResso2/master/CHANGELOG.md'
+    changelog_url = 'https://raw.githubusercontent.com/edilytics/CRISPResso2/master/CHANGELOG.md'
     with urllib.request.urlopen(changelog_url) as fh:
         response = fh.read().decode('utf-8')
         return response
@@ -109,11 +109,11 @@ def write_changelog(version, idx):
 
     match = re.search(pattern, changelog, flags=re.MULTILINE)
     if not match:
-        raise ValueError(f"Could not find version header for {version} in v2.3.3 changelog")
+        raise ValueError(f"Could not find version header for {version} in latest changelog")
 
     prev_match = re.search(prev_pattern, changelog, flags=re.MULTILINE)
     if not prev_match:
-        raise ValueError(f"Could not find previous version header for {previous_version} in v2.3.3 changelog")
+        raise ValueError(f"Could not find previous version header for {previous_version} in latest changelog")
     start_index = match.start()
     end_index = prev_match.start()
     trimmed = changelog[start_index:end_index]
