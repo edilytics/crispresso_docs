@@ -1,0 +1,5 @@
+[book]
+authors = ["Cole Lyman"]
+language = "en"
+src = "src"
+title = "CRISPResso v2.3.4"
