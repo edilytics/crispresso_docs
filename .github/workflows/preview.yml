@@ -1,0 +1,65 @@
+name: docs-preview
+
+# Builds the full site for a PR and deploys a preview to GitHub Pages under
+# /pr-preview/pr-<number>/ via rossjrw/pr-preview-action. Previews are removed
+# automatically when the PR is closed.
+#
+# Premise 6: if docs-bot left a BOT_ERROR.txt marker, this workflow fails red
+# (and deploys nothing) so "failing CI" reliably means a human must look.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+
+permissions:
+  contents: write      # push the preview to the gh-pages branch
+  pull-requests: write # post the preview-link comment
+
+concurrency:
+  group: preview-${{ github.event.pull_request.head.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The build only matters when we're deploying; skip it on close.
+      - uses: actions/setup-python@v5
+        if: github.event.action != 'closed'
+        with:
+          python-version: '3.11'
+
+      - name: Install pagefind
+        if: github.event.action != 'closed'
+        run: pip install 'pagefind[extended]>=1.0.0'
+
+      - uses: peaceiris/actions-mdbook@v2
+        if: github.event.action != 'closed'
+        with:
+          mdbook-version: latest
+
+      - name: Fail fast on generation errors (premise 6)
+        if: github.event.action != 'closed'
+        run: |
+          if [ -f BOT_ERROR.txt ]; then
+            echo "::error::docs-bot generation failed:"
+            cat BOT_ERROR.txt
+            exit 1
+          fi
+
+      - name: Build all books
+        if: github.event.action != 'closed'
+        run: bash ./build_all.sh
+
+      - name: Deploy / remove preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: book/
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview

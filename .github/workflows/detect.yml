@@ -1,0 +1,167 @@
+name: docs-bot-detect
+
+# Detects a new CRISPResso2 release and opens a PR adding the docs version.
+# Three triggers, one idempotent consumer (scripts/add_version.py):
+#   - schedule: weekly safety-net poll (also the "system alive" heartbeat)
+#   - workflow_dispatch: manual run, optionally with a specific tag
+#   - repository_dispatch: push path from the upstream-cooperation variant
+#                            (an on:release workflow in pinellolab/CRISPResso2)
+# See .github/SETUP.md and .pi/plans/master-design-*.md for the full design.
+
+on:
+  schedule:
+    # Weekly, Monday 08:17 UTC (off-the-hour to ease GitHub scheduler load).
+    - cron: '17 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to document (vX.Y.Z). Leave blank to auto-detect the latest release.'
+        required: false
+        default: ''
+  repository_dispatch:
+    types: [crispresso-release]
+
+permissions:
+  contents: write      # push the docs-bot/<tag> branch
+  pull-requests: write # open the PR
+
+concurrency:
+  group: docs-bot-detect
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve target tag
+        id: tag
+        # Pass inputs via env (not inline ${{ }}) to avoid shell injection from
+        # a malicious repository_dispatch payload; format is validated next step.
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ -n "$PAYLOAD_TAG" ]; then
+            TAG="$PAYLOAD_TAG"
+          else
+            TAG=$(curl -fsSL \
+              -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/pinellolab/CRISPResso2/releases/latest \
+              | jq -r '.tag_name // empty')
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Decide whether to proceed
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          TAG="${{ steps.tag.outputs.tag }}"
+          # No tag resolved (e.g. no releases yet) -> quiet heartbeat.
+          if [ -z "$TAG" ]; then
+            echo "No tag resolved; nothing to do."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Validate format before using it anywhere (branch names, paths, APIs).
+          if ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::warning::Invalid tag format: $TAG"
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Premise 1: skip prereleases.
+          PRE=$(curl -fsSL \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/pinellolab/CRISPResso2/releases/tags/"$TAG" \
+            | jq -r '.prerelease // false')
+          if [ "$PRE" = "true" ]; then
+            echo "$TAG is a prerelease; skipping (premise 1)."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Premise 3: already documented if <tag>/book.toml exists.
+          STATUS=$(curl -fsSL -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/contents/$TAG/book.toml)
+          if [ "$STATUS" = "200" ]; then
+            echo "$TAG already documented; nothing to do."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Idempotency: don't open a second PR for the same tag.
+          if gh pr list --repo ${{ github.repository }} --head "docs-bot/$TAG" --state open --json number | jq -e '.[0]' >/dev/null 2>&1; then
+            echo "PR for docs-bot/$TAG already open; nothing to do."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "proceed=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.decide.outputs.proceed == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.decide.outputs.proceed == 'true'
+        with:
+          python-version: '3.11'
+
+      - name: Add version
+        id: add
+        if: steps.decide.outputs.proceed == 'true'
+        # continue-on-error: premise 6 -- on generation failure we STILL commit
+        # the partial state and open the PR so the red preview surfaces it.
+        continue-on-error: true
+        run: python scripts/add_version.py "${{ steps.decide.outputs.tag }}"
+
+      - name: Commit & push branch
+        if: steps.decide.outputs.proceed == 'true'
+        run: |
+          git config user.name "docs-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "docs-bot/${{ steps.decide.outputs.tag }}"
+          git add -A
+          git commit -m "docs: add ${{ steps.decide.outputs.tag }} (auto-generated)" || true
+          git push origin "docs-bot/${{ steps.decide.outputs.tag }}"
+
+      - name: Open PR
+        if: steps.decide.outputs.proceed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          TAG="${{ steps.decide.outputs.tag }}"
+          # Release metadata for a useful PR body (name + notes link).
+          META=$(curl -fsSL \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/pinellolab/CRISPResso2/releases/tags/"$TAG")
+          NAME=$(echo "$META" | jq -r '.name // "Release"')
+          URL=$(echo "$META" | jq -r '.html_url // ""')
+          TITLE="docs: add $TAG"
+          {
+            echo "Auto-generated by **docs-bot** for CRISPResso2 release **$TAG** — $NAME."
+            echo ""
+            echo "Release notes: $URL"
+            echo ""
+            echo "A live preview is deployed to GitHub Pages by the \`docs-preview\` workflow (see its status below)."
+            if [ -f BOT_ERROR.txt ]; then
+              echo ""
+              echo "---"
+              echo "## :warning: Generation failed (premise 6)"
+              echo "Preview/CI will be red on purpose. A human needs to fix something upstream (often: the changelog header for this release isn't published yet). Details:"
+              echo ""
+              echo '```'
+              cat BOT_ERROR.txt
+              echo '```'
+            fi
+          } > /tmp/pr_body.md
+          # Idempotent label (create if missing), then open the PR.
+          gh label create docs-bot --color 0E8A16 --description "Auto-generated docs version PR" 2>/dev/null || true
+          gh pr create --repo ${{ github.repository }} --base master \
+            --head "docs-bot/$TAG" --title "$TITLE" --body-file /tmp/pr_body.md --label docs-bot
