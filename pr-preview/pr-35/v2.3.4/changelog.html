@@ -1,0 +1,595 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Changelog - CRISPResso v2.3.4</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+        <!-- Pagefind Search -->
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+        <style>
+            /* Pagefind UI customization to match mdBook theme */
+            :root {
+                --pagefind-ui-scale: 0.9;
+                --pagefind-ui-primary: #3b82f6;
+                --pagefind-ui-text: var(--fg);
+                --pagefind-ui-background: var(--bg);
+                --pagefind-ui-border: var(--table-border-color);
+                --pagefind-ui-tag: var(--table-header-bg);
+                --pagefind-ui-border-width: 1px;
+                --pagefind-ui-border-radius: 4px;
+                --pagefind-ui-font: inherit;
+            }
+            #pagefind-container {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                padding: 20px;
+                overflow-y: auto;
+            }
+            #pagefind-container.active {
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+            }
+            #pagefind-container > div {
+                background: var(--bg);
+                padding: 20px;
+                border-radius: 8px;
+                overflow: hidden;
+                width: 100%;
+                max-width: 700px;
+                margin-top: 50px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            .pagefind-ui__search-input {
+                background: var(--bg) !important;
+                color: var(--fg) !important;
+            }
+            .pagefind-ui__result-link {
+                color: var(--links) !important;
+            }
+            .pagefind-ui__result-excerpt {
+                color: var(--fg) !important;
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
+            }
+            /* Layout for search drawer */
+            .pagefind-ui__drawer {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+            }
+            .pagefind-ui__results-area {
+                width: 100% !important;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+            /* Hide Pagefind's filter UI - we use our own toggle */
+            .pagefind-ui__filter-panel {
+                display: none !important;
+            }
+            /* Custom examples toggle */
+            .examples-toggle {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 0;
+                font-size: calc(16px * var(--pagefind-ui-scale));
+                color: var(--fg);
+                cursor: pointer;
+            }
+            .examples-toggle input[type="checkbox"] {
+                -webkit-appearance: checkbox !important;
+                appearance: checkbox !important;
+                width: 14px !important;
+                height: 14px !important;
+                margin: 0 !important;
+                cursor: pointer;
+            }
+            /* Hide example results by default */
+            .pagefind-ui__result.is-example {
+                display: none !important;
+            }
+            .show-examples .pagefind-ui__result.is-example {
+                display: flex !important;
+            }
+            /* Compact message and results */
+            .pagefind-ui__message {
+                padding: 0.5rem 0 !important;
+            }
+            .pagefind-ui__result {
+                padding: 0.5rem 0 !important;
+                gap: 0.5rem !important;
+            }
+            /*.pagefind-ui__result-title {
+                font-size: 0.9em !important;
+                margin-bottom: 2px !important;
+            }
+            .pagefind-ui__result-excerpt {
+                font-size: 0.8em !important;
+                line-height: 1.3 !important;
+            }
+            .pagefind-ui__result-nested {
+                padding-left: 1rem !important;
+                margin-top: 0.25rem !important;
+            }
+            .pagefind-ui__result-nested .pagefind-ui__result-title {
+                font-size: 0.85em !important;
+            } */
+        </style>
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="pagefind-container">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title" data-pagefind-ignore>CRISPResso v2.3.4</h1>
+
+                    <div class="right-buttons" style="display: flex; margin-top: 1.25rem;">
+                        <div class="version-select">
+                            <select onchange="window.location=this.value">
+                                <option value="/about.html">Home</option>
+                                <option value="/latest/index.html">Latest</option>
+                                <option value="/v2.3.4/index.html" selected>v2.3.4</option>
+                                <option value="/v2.3.3/index.html">v2.3.3</option>
+                                <option value="/v2.3.2/index.html">v2.3.2</option>
+                                <option value="/v2.3.1/index.html">v2.3.1</option>
+                                <option value="/v2.3.0/index.html">v2.3.0</option>
+
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagefind Search Container -->
+                <div id="pagefind-container">
+                    <div>
+                        <div id="pagefind-search"></div>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content" data-pagefind-body data-pagefind-meta="title:Changelog (v2.3.4)" data-pagefind-sort="version:20304">
+                    <main>
+                        <h1 id="changelog"><a class="header" href="#changelog">Changelog</a></h1>
+<h2 id="v234---amplicon-upolu---04232026"><a class="header" href="#v234---amplicon-upolu---04232026">v2.3.4 - Amplicon Upolu - 04/23/2026</a></h2>
+<h3 id="added"><a class="header" href="#added">ADDED</a></h3>
+<ul>
+<li>
+<p>Add <code>--coding_seq_name</code> parameter to provide custom names for coding sequences, fixing an issue where using the full coding sequence in filenames produced paths that were too long by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/627">#627</a></p>
+</li>
+<li>
+<p>Add an amino acid nucleotide quilt plot by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/552">#552</a></p>
+</li>
+<li>
+<p>Add <code>scripts/reconstituteReads.py</code> to generate FASTQ from CRISPResso2 output by <a href="https://github.com/kclem">@kclem</a> in <a href="https://github.com/pinellolab/CRISPResso2/commit/a800762712e692a9fc7005b3510d013924c843a5"><code>a800762</code></a> and <a href="https://github.com/pinellolab/CRISPResso2/commit/cd79dcc3ca9c06736dc6cd409d43dee8e4d1ae69"><code>cd79dcc</code></a></p>
+</li>
+<li>
+<p>Add an <a href="https://upset.app/">UpSet plot</a> to represent bystander edits for Base Editing analyses by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/554">#554</a></p>
+</li>
+<li>
+<p>Allow for messages to be served via CRISPResso reports by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/583">#583</a></p>
+</li>
+<li>
+<p>Add a plot that shows the distribution of homology scores for reads by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/600">#600</a></p>
+</li>
+<li>
+<p>Add the option to output edits in VCF format by <a href="https://github.com/trevormartinj7">@trevormartinj7</a> and <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/613">#613</a></p>
+<ul>
+<li>To use the feature, add <code>--vcf_output</code> and <code>--amplicon_coordinates</code> parameters, and all of the edits within the quantification window will be compiled into a VCF file called <code>CRISPResso_output.vcf</code> in your results directory.</li>
+</ul>
+</li>
+<li>
+<p>Add support for <a href="https://pixi.prefix.dev/latest/"><code>pixi</code></a> for dependency management and installation by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/618">#618</a></p>
+</li>
+</ul>
+<h3 id="fixed"><a class="header" href="#fixed">FIXED</a></h3>
+<ul>
+<li>
+<p>Fix <code>amplicon_name</code> check in Jinja template to avoid undefined variable errors by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/627">#627</a></p>
+</li>
+<li>
+<p>Fix enrichment ordering and allele sorting in CRISPRessoCompare plots by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/626">#626</a></p>
+</li>
+<li>
+<p>Fix a crash when <code>--suppress_plots</code> is used with amino acid plots by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/624">#624</a></p>
+</li>
+<li>
+<p>Fix fastp options to respect user-provided <code>--fastp_options_string</code> and fix fastp read merge flags for unmerged reads by <a href="https://github.com/kclem">@kclem</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/591">#591</a> and <a href="https://github.com/pinellolab/CRISPResso2/pull/608">#608</a></p>
+</li>
+<li>
+<p>Fix Python package discovery in <code>setup.py</code> and <code>pyproject.toml</code> by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/616">#616</a></p>
+</li>
+<li>
+<p>Fix base editing plot naming by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/564">#564</a></p>
+</li>
+<li>
+<p>Fix the <code>x_lim</code> settings on plot 3b by <a href="https://github.com/kclem">@kclem</a> in <a href="https://github.com/pinellolab/CRISPResso2/commit/56bd4306292136ed95d7032b0582c6ad370dd79b"><code>56bd430</code></a></p>
+</li>
+<li>
+<p>Fix parsing the <code>CRISPResso2_info.json</code> in CRISPRessoPooled by <a href="https://github.com/kclem">@kclem</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/558">#558</a></p>
+</li>
+<li>
+<p>Forced cloned <code>include_idxs</code> to be <code>np.array</code>s by <a href="https://github.com/kclem">@kclem</a> in <a href="https://github.com/pinellolab/CRISPResso2/commit/da4badb34282928fe62cbe56dabf8b0d9b1acdee"><code>da4badb</code></a></p>
+</li>
+<li>
+<p>Fix the link to the CRISPResso cup in reports (so that SSL works correctly) by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/571">#571</a></p>
+</li>
+<li>
+<p>Fix the quantification of deletions at the second position of the sequence by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/574">#574</a></p>
+</li>
+<li>
+<p>Fix an issue with unaligned reads not being reported correctly when writing BAM output by <a href="https://github.com/trevormartinj7">@trevormartinj7</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/578">#578</a></p>
+</li>
+<li>
+<p>Fix an issue where quantification window coordinates we not being correctly inferred by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/598">#598</a></p>
+<ul>
+<li>This issue is present when there is a single quantifcation window coordinate provided and multiple amplicons. What happens is CRISPResso aligns the second amplicon to the first and then infers what the quantification window coordinates should be based on the alignment. A regression was introduced where the inference of the quantification window coordinates for the second amplicon was no longer correct. This change fixes the regression and brings the behavior back to match that of v2.2.9.</li>
+<li>If you don't set quantification window coordinates and don't use multiple amplicons, there is no need for this fix and therefore no change in behavior.</li>
+</ul>
+</li>
+<li>
+<p>Fix a <code>SyntaxWarning</code> for an unescaped sequence in a matplotlib function by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/600">#600</a></p>
+</li>
+<li>
+<p>Fix a bug during <code>--bam_output</code> when there is an unaligned read, the remainder of the reads will not be output by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/602">#602</a></p>
+</li>
+<li>
+<p>Fix a bug when an sgRNA aligns before the start of an exon by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/628">#628</a></p>
+</li>
+<li>
+<p>Fix CRISPRessoPooled handling for non-string chromosome IDs and gene annotation with integer <code>chr_id</code>, and fix a missing-last-chunk bug in pooled processing by <a href="https://github.com/kclem">@kclem</a> and <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/635">#635</a>, <a href="https://github.com/pinellolab/CRISPResso2/commit/c2d0c5cd732f29f06fe8a8b00a9aacad90f79ce7"><code>c2d0c5c</code></a>, and <a href="https://github.com/pinellolab/CRISPResso2/commit/85e47632bf73f0cef5acef50a4d6f2ef70764f6f"><code>85e4763</code></a></p>
+</li>
+<li>
+<p>Fix <code>coords_r</code> handling for prime editing extension sequences that end at the end of the reference by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/615">#615</a></p>
+</li>
+</ul>
+<h3 id="changed"><a class="header" href="#changed">CHANGED</a></h3>
+<ul>
+<li>
+<p>Vendor the UpSet plot implementation, removing the external <code>upsetplot</code> dependency by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/623">#623</a></p>
+</li>
+<li>
+<p>Improve the sizing and display of the Base Editing UpSet plot and add percentages by <a href="https://github.com/mbowcut2">@mbowcut2</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/586">#586</a></p>
+</li>
+<li>
+<p>Add plot diff comparisons and integration tests via pixi by <a href="https://github.com/Snicker7">@Snicker7</a> and <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/622">#622</a> and <a href="https://github.com/pinellolab/CRISPResso2/pull/626">#626</a></p>
+</li>
+<li>
+<p>Add expanded unit tests by <a href="https://github.com/Snicker7">@Snicker7</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/620">#620</a></p>
+</li>
+<li>
+<p>Apply safe ruff linting fixes by <a href="https://github.com/Snicker7">@Snicker7</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/621">#621</a></p>
+</li>
+<li>
+<p>Extract <code>get_prime_editing_guides</code> into a separate function for improved code organization by <a href="https://github.com/kclem">@kclem</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/592">#592</a></p>
+</li>
+<li>
+<p>Update the base Docker image to <code>mambaorg/micromamba:2.3.3</code> and remove dependency on Anaconda <code>defaults</code> channel by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/575">#575</a></p>
+</li>
+<li>
+<p>Change the guardrails interface to a dropdown that is a more minimal design by <a href="https://github.com/Snicker7">@Snicker7</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/619">#619</a></p>
+</li>
+<li>
+<p>Add explicit tool name handling for CRISPRessoPooledWGSCompare report generation by <a href="https://github.com/Colelyman">@Colelyman</a> in <a href="https://github.com/pinellolab/CRISPResso2/pull/630">#630</a></p>
+</li>
+</ul>
+<h3 id="removed"><a class="header" href="#removed">REMOVED</a></h3>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+                            <a rel="next prefetch" href="parameters.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+                    <a rel="next prefetch" href="parameters.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Pagefind Search -->
+        <script src="/pagefind/pagefind-ui.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Determine the correct bundle path based on current location
+                // Main site pages use global index, version pages use version-specific index
+                const path = window.location.pathname;
+                const versionMatch = path.match(/^\/(v[\d.]+|latest)\//);
+
+                let bundlePath, searchScope;
+                if (versionMatch) {
+                    // We're on a version page - use version-specific index
+                    bundlePath = '/' + versionMatch[1] + '/pagefind/';
+                    searchScope = versionMatch[1] === 'latest' ? 'latest version' : versionMatch[1];
+                } else {
+                    // We're on the main site - use global index
+                    bundlePath = '/pagefind/';
+                    searchScope = 'all versions';
+                }
+
+                // Initialize Pagefind UI
+                const pagefindOptions = {
+                    element: "#pagefind-search",
+                    bundlePath: bundlePath,
+                    showSubResults: true,
+                    showImages: false,
+                    showFilters: true,
+                    translations: {
+                        placeholder: "Search " + searchScope + "..."
+                    },
+                    ranking: {
+                        // Higher termSaturation allows pages with many term occurrences to rank higher
+                        termSaturation: 2.0
+                    }
+                };
+
+                // For global search, sort by version descending (newer versions first)
+                if (!versionMatch) {
+                    pagefindOptions.sort = { version: "desc" };
+                }
+
+                new PagefindUI(pagefindOptions);
+
+                // Custom "Show examples" toggle
+                const searchContainer = document.getElementById('pagefind-search');
+
+                // Add custom toggle after search input appears
+                const addToggle = function() {
+                    if (searchContainer.querySelector('.examples-toggle')) return;
+                    const drawer = searchContainer.querySelector('.pagefind-ui__drawer');
+                    if (drawer) {
+                        const toggle = document.createElement('label');
+                        toggle.className = 'examples-toggle';
+                        toggle.innerHTML = '<input type="checkbox" id="show-examples-toggle">Include Example Pages in Results';
+                        drawer.insertBefore(toggle, drawer.firstChild);
+
+                        toggle.querySelector('input').addEventListener('change', function(e) {
+                            if (e.target.checked) {
+                                searchContainer.classList.add('show-examples');
+                            } else {
+                                searchContainer.classList.remove('show-examples');
+                            }
+                        });
+                    }
+                };
+
+                // Mark example results based on title (only process results with loaded titles)
+                const markExamples = function() {
+                    searchContainer.querySelectorAll('.pagefind-ui__result:not(.example-checked)').forEach(function(result) {
+                        const title = result.querySelector('.pagefind-ui__result-link');
+                        // Only mark as checked once title text is loaded
+                        if (title && title.textContent.trim()) {
+                            result.classList.add('example-checked');
+                            if (title.textContent.toLowerCase().includes('example')) {
+                                result.classList.add('is-example');
+                            }
+                        }
+                    });
+                };
+
+                // Watch for UI changes
+                const observer = new MutationObserver(function() {
+                    addToggle();
+                    markExamples();
+                });
+                observer.observe(searchContainer, { childList: true, subtree: true });
+
+                // Handle search toggle button
+                const searchToggle = document.getElementById('search-toggle');
+                const pagefindContainer = document.getElementById('pagefind-container');
+
+                if (searchToggle && pagefindContainer) {
+                    searchToggle.addEventListener('click', function() {
+                        pagefindContainer.classList.toggle('active');
+                        if (pagefindContainer.classList.contains('active')) {
+                            // Focus the search input when opened
+                            const input = pagefindContainer.querySelector('input');
+                            if (input) input.focus();
+                        }
+                    });
+
+                    // Close on clicking outside the search box
+                    pagefindContainer.addEventListener('click', function(e) {
+                        if (e.target === pagefindContainer) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                    });
+
+                    // Close when clicking on a search result link
+                    pagefindContainer.addEventListener('click', function(e) {
+                        if (e.target.tagName === 'A' || e.target.closest('a')) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                    });
+
+                    // Close on Escape key
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && pagefindContainer.classList.contains('active')) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                        // Open search with '/' or 's' key (like mdbook)
+                        if ((e.key === '/' || e.key === 's' || e.key === 'S') &&
+                            !pagefindContainer.classList.contains('active') &&
+                            !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                            e.preventDefault();
+                            pagefindContainer.classList.add('active');
+                            const input = pagefindContainer.querySelector('input');
+                            if (input) input.focus();
+                        }
+                    });
+                }
+            });
+        </script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

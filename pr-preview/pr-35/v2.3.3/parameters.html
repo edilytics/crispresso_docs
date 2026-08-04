@@ -1,0 +1,1220 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Parameters - CRISPResso v2.3.3</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+        <!-- Pagefind Search -->
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+        <style>
+            /* Pagefind UI customization to match mdBook theme */
+            :root {
+                --pagefind-ui-scale: 0.9;
+                --pagefind-ui-primary: #3b82f6;
+                --pagefind-ui-text: var(--fg);
+                --pagefind-ui-background: var(--bg);
+                --pagefind-ui-border: var(--table-border-color);
+                --pagefind-ui-tag: var(--table-header-bg);
+                --pagefind-ui-border-width: 1px;
+                --pagefind-ui-border-radius: 4px;
+                --pagefind-ui-font: inherit;
+            }
+            #pagefind-container {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                padding: 20px;
+                overflow-y: auto;
+            }
+            #pagefind-container.active {
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+            }
+            #pagefind-container > div {
+                background: var(--bg);
+                padding: 20px;
+                border-radius: 8px;
+                overflow: hidden;
+                width: 100%;
+                max-width: 700px;
+                margin-top: 50px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            .pagefind-ui__search-input {
+                background: var(--bg) !important;
+                color: var(--fg) !important;
+            }
+            .pagefind-ui__result-link {
+                color: var(--links) !important;
+            }
+            .pagefind-ui__result-excerpt {
+                color: var(--fg) !important;
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
+            }
+            /* Layout for search drawer */
+            .pagefind-ui__drawer {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+            }
+            .pagefind-ui__results-area {
+                width: 100% !important;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+            /* Hide Pagefind's filter UI - we use our own toggle */
+            .pagefind-ui__filter-panel {
+                display: none !important;
+            }
+            /* Custom examples toggle */
+            .examples-toggle {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 0;
+                font-size: calc(16px * var(--pagefind-ui-scale));
+                color: var(--fg);
+                cursor: pointer;
+            }
+            .examples-toggle input[type="checkbox"] {
+                -webkit-appearance: checkbox !important;
+                appearance: checkbox !important;
+                width: 14px !important;
+                height: 14px !important;
+                margin: 0 !important;
+                cursor: pointer;
+            }
+            /* Hide example results by default */
+            .pagefind-ui__result.is-example {
+                display: none !important;
+            }
+            .show-examples .pagefind-ui__result.is-example {
+                display: flex !important;
+            }
+            /* Compact message and results */
+            .pagefind-ui__message {
+                padding: 0.5rem 0 !important;
+            }
+            .pagefind-ui__result {
+                padding: 0.5rem 0 !important;
+                gap: 0.5rem !important;
+            }
+            /*.pagefind-ui__result-title {
+                font-size: 0.9em !important;
+                margin-bottom: 2px !important;
+            }
+            .pagefind-ui__result-excerpt {
+                font-size: 0.8em !important;
+                line-height: 1.3 !important;
+            }
+            .pagefind-ui__result-nested {
+                padding-left: 1rem !important;
+                margin-top: 0.25rem !important;
+            }
+            .pagefind-ui__result-nested .pagefind-ui__result-title {
+                font-size: 0.85em !important;
+            } */
+        </style>
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="pagefind-container">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title" data-pagefind-ignore>CRISPResso v2.3.3</h1>
+
+                    <div class="right-buttons" style="display: flex; margin-top: 1.25rem;">
+                        <div class="version-select">
+                            <select onchange="window.location=this.value">
+                                <option value="/about.html">Home</option>
+                                <option value="/latest/index.html">Latest</option>
+                                <option value="/v2.3.4/index.html">v2.3.4</option>
+                                <option value="/v2.3.3/index.html" selected>v2.3.3</option>
+                                <option value="/v2.3.2/index.html">v2.3.2</option>
+                                <option value="/v2.3.1/index.html">v2.3.1</option>
+                                <option value="/v2.3.0/index.html">v2.3.0</option>
+
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagefind Search Container -->
+                <div id="pagefind-container">
+                    <div>
+                        <div id="pagefind-search"></div>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content" data-pagefind-body data-pagefind-meta="title:Parameters (v2.3.3)" data-pagefind-sort="version:20303">
+                    <main>
+                        <h1 id="crispresso-suite-parameters"><a class="header" href="#crispresso-suite-parameters">CRISPResso Suite Parameters</a></h1>
+<h3 id="fastq-r1"><a class="header" href="#fastq-r1">Fastq R1</a></h3>
+<h4 id="fastq_r1"><a class="header" href="#fastq_r1">-r1, --fastq_r1</a></h4>
+<p><strong>Help</strong>: First fastq file</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="fastq-r2"><a class="header" href="#fastq-r2">Fastq R2</a></h3>
+<h4 id="fastq_r2"><a class="header" href="#fastq_r2">-r2, --fastq_r2</a></h4>
+<p><strong>Help</strong>: Second fastq file for paired end reads</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="amplicon-sequence"><a class="header" href="#amplicon-sequence">Amplicon Sequence</a></h3>
+<h4 id="amplicon_seq"><a class="header" href="#amplicon_seq">-a, --amplicon_seq</a></h4>
+<p><strong>Help</strong>: Amplicon Sequence (can be comma-separated list of multiple sequences)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="amplicon-name"><a class="header" href="#amplicon-name">Amplicon Name</a></h3>
+<h4 id="amplicon_name"><a class="header" href="#amplicon_name">-an, --amplicon_name</a></h4>
+<p><strong>Help</strong>: Amplicon Name (can be comma-separated list of multiple names, corresponding to amplicon sequences given in --amplicon_seq</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>Reference</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="amplicon-min-alignment-score"><a class="header" href="#amplicon-min-alignment-score">Amplicon Min Alignment Score</a></h3>
+<h4 id="amplicon_min_alignment_score"><a class="header" href="#amplicon_min_alignment_score">-amas, --amplicon_min_alignment_score</a></h4>
+<p><strong>Help</strong>: Amplicon Minimum Alignment Score; score between 0 and 100; sequences must have at least this homology score with the amplicon to be aligned (can be comma-separated list of multiple scores, corresponding to amplicon sequences given in --amplicon_seq)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="default-minimum-alignment-score"><a class="header" href="#default-minimum-alignment-score">Default Minimum Alignment Score</a></h3>
+<h4 id="default_min_aln_score"><a class="header" href="#default_min_aln_score">--default_min_aln_score, --min_identity_score</a></h4>
+<p><strong>Help</strong>: Default minimum homology score for a read to align to a reference amplicon</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>60</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="expand-ambiguous-alignments"><a class="header" href="#expand-ambiguous-alignments">Expand Ambiguous Alignments</a></h3>
+<h4 id="expand_ambiguous_alignments"><a class="header" href="#expand_ambiguous_alignments">--expand_ambiguous_alignments</a></h4>
+<p><strong>Help</strong>: If more than one reference amplicon is given, reads that align to multiple reference amplicons will count equally toward each amplicon. Default behavior is to exclude ambiguous alignments.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="assign-ambiguous-alignments-to-first-reference"><a class="header" href="#assign-ambiguous-alignments-to-first-reference">Assign Ambiguous Alignments To First Reference</a></h3>
+<h4 id="assign_ambiguous_alignments_to_first_reference"><a class="header" href="#assign_ambiguous_alignments_to_first_reference">--assign_ambiguous_alignments_to_first_reference</a></h4>
+<p><strong>Help</strong>: If more than one reference amplicon is given, ambiguous reads that align with the same score to multiple amplicons will be assigned to the first amplicon. Default behavior is to exclude ambiguous alignments.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="guide-seq"><a class="header" href="#guide-seq">Guide Seq</a></h3>
+<h4 id="guide_seq"><a class="header" href="#guide_seq">-g, --guide_seq, --sgRNA</a></h4>
+<p><strong>Help</strong>: sgRNA sequence, if more than one, please separate by commas. Note that the sgRNA needs to be input as the guide RNA sequence (usually 20 nt) immediately adjacent to but not including the PAM sequence (5' of NGG for SpCas9). If the PAM is found on the opposite strand with respect to the Amplicon Sequence, ensure the sgRNA sequence is also found on the opposite strand. The CRISPResso convention is to depict the expected cleavage position using the value of the parameter '--quantification_window_center' nucleotides from the 3' end of the guide. In addition, the use of other nucleases besides SpCas9 is supported. For example, if using the Cpf1 system, enter the sequence (usually 20 nt) immediately 3' of the PAM sequence and explicitly set the '--cleavage_offset' parameter to 1, since the default setting of -3 is suitable only for SpCas9.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="guide-name"><a class="header" href="#guide-name">Guide Name</a></h3>
+<h4 id="guide_name"><a class="header" href="#guide_name">-gn, --guide_name</a></h4>
+<p><strong>Help</strong>: sgRNA names, if more than one, please separate by commas.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="flexiguide-seq"><a class="header" href="#flexiguide-seq">Flexiguide Seq</a></h3>
+<h4 id="flexiguide_seq"><a class="header" href="#flexiguide_seq">-fg, --flexiguide_seq</a></h4>
+<p><strong>Help</strong>: sgRNA sequence (flexible) (can be comma-separated list of multiple flexiguides). The flexiguide sequence will be aligned to the amplicon sequence(s), as long as the guide sequence has homology as set by --flexiguide_homology.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>None</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="flexiguide-homology"><a class="header" href="#flexiguide-homology">Flexiguide Homology</a></h3>
+<h4 id="flexiguide_homology"><a class="header" href="#flexiguide_homology">-fh, --flexiguide_homology</a></h4>
+<p><strong>Help</strong>: flexiguides will yield guides in amplicons with at least this homology to the flexiguide sequence.</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>80</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="flexiguide-name"><a class="header" href="#flexiguide-name">Flexiguide Name</a></h3>
+<h4 id="flexiguide_name"><a class="header" href="#flexiguide_name">-fgn, --flexiguide_name</a></h4>
+<p><strong>Help</strong>: flexiguide name</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="flexiguide-gap-open-penalty"><a class="header" href="#flexiguide-gap-open-penalty">Flexiguide Gap Open Penalty</a></h3>
+<h4 id="flexiguide_gap_open_penalty"><a class="header" href="#flexiguide_gap_open_penalty">--flexiguide_gap_open_penalty</a></h4>
+<p><strong>Help</strong>:</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>-20</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="flexiguide-gap-extend-penalty"><a class="header" href="#flexiguide-gap-extend-penalty">Flexiguide Gap Extend Penalty</a></h3>
+<h4 id="flexiguide_gap_extend_penalty"><a class="header" href="#flexiguide_gap_extend_penalty">--flexiguide_gap_extend_penalty</a></h4>
+<p><strong>Help</strong>:</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>-2</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="discard-guide-positions-overhanging-amplicon-edge"><a class="header" href="#discard-guide-positions-overhanging-amplicon-edge">Discard Guide Positions Overhanging Amplicon Edge</a></h3>
+<h4 id="discard_guide_positions_overhanging_amplicon_edge"><a class="header" href="#discard_guide_positions_overhanging_amplicon_edge">--discard_guide_positions_overhanging_amplicon_edge</a></h4>
+<p><strong>Help</strong>: If set, for guides that align to multiple positions, guide positions will be discarded if plotting around those regions would included bp that extend beyond the end of the amplicon.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="expected-hdr-amplicon-sequence"><a class="header" href="#expected-hdr-amplicon-sequence">Expected HDR Amplicon Sequence</a></h3>
+<h4 id="expected_hdr_amplicon_seq"><a class="header" href="#expected_hdr_amplicon_seq">-e, --expected_hdr_amplicon_seq</a></h4>
+<p><strong>Help</strong>: Amplicon sequence expected after HDR</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="exon-specification-coding-sequences"><a class="header" href="#exon-specification-coding-sequences">Exon Specification Coding Sequence/s</a></h3>
+<h4 id="coding_seq"><a class="header" href="#coding_seq">-c, --coding_seq</a></h4>
+<p><strong>Help</strong>: Subsequence/s of the amplicon sequence covering one or more coding sequences for frameshift analysis. If more than one (for example, split by intron/s), please separate by commas.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="config-file"><a class="header" href="#config-file">Config File</a></h3>
+<h4 id="config_file"><a class="header" href="#config_file">--config_file</a></h4>
+<p><strong>Help</strong>: File path to JSON file with config elements</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>None</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="minimum-average-read-quality-phred33-scale"><a class="header" href="#minimum-average-read-quality-phred33-scale">Minimum Average Read Quality (phred33 Scale)</a></h3>
+<h4 id="min_average_read_quality"><a class="header" href="#min_average_read_quality">-q, --min_average_read_quality</a></h4>
+<p><strong>Help</strong>: Minimum average quality score (phred33) to keep a read</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="minimum-single-bp-quality-phred33-scale"><a class="header" href="#minimum-single-bp-quality-phred33-scale">Minimum Single bp Quality (phred33 Scale)</a></h3>
+<h4 id="min_single_bp_quality"><a class="header" href="#min_single_bp_quality">-s, --min_single_bp_quality</a></h4>
+<p><strong>Help</strong>: Minimum single bp score (phred33) to keep a read</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="minimum-bp-quality-or-n-phred33-scale"><a class="header" href="#minimum-bp-quality-or-n-phred33-scale">Minimum bp Quality or N (phred33 Scale)</a></h3>
+<h4 id="min_bp_quality_or_N"><a class="header" href="#min_bp_quality_or_N">--min_bp_quality_or_N</a></h4>
+<p><strong>Help</strong>: Bases with a quality score (phred33) less than this value will be set to 'N'</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="file-prefix"><a class="header" href="#file-prefix">File Prefix</a></h3>
+<h4 id="file_prefix"><a class="header" href="#file_prefix">--file_prefix</a></h4>
+<p><strong>Help</strong>: File prefix for output plots and tables</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="sample-name"><a class="header" href="#sample-name">Sample Name</a></h3>
+<h4 id="name"><a class="header" href="#name">-n, --name</a></h4>
+<p><strong>Help</strong>: Output name of the report (default: the name is obtained from the filename of the fastq file/s used in input)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="display-name"><a class="header" href="#display-name">Display Name</a></h3>
+<h4 id="display_name"><a class="header" href="#display_name">--display_name</a></h4>
+<p><strong>Help</strong>: Display name shown on the report (if unset, --name is used)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="suppress-amplicon-name-truncation"><a class="header" href="#suppress-amplicon-name-truncation">Suppress Amplicon Name Truncation</a></h3>
+<h4 id="suppress_amplicon_name_truncation"><a class="header" href="#suppress_amplicon_name_truncation">--suppress_amplicon_name_truncation</a></h4>
+<p><strong>Help</strong>: If set, amplicon names will not be truncated when creating output filename prefixes. If not set, amplicon names longer than 21 characters will be truncated when creating filename prefixes.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="output-folder"><a class="header" href="#output-folder">Output Folder</a></h3>
+<h4 id="output_folder"><a class="header" href="#output_folder">-o, --output_folder</a></h4>
+<p><strong>Help</strong>: Output folder to use for the analysis (default: current folder)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="verbosity"><a class="header" href="#verbosity">Verbosity</a></h3>
+<h4 id="verbosity"><a class="header" href="#verbosity">-v, --verbosity</a></h4>
+<p><strong>Help</strong>: Verbosity level of output to the console (1-4) 4 is the most verbose</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>3</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="split-interleaved-input"><a class="header" href="#split-interleaved-input">Split Interleaved Input</a></h3>
+<h4 id="split_interleaved_input"><a class="header" href="#split_interleaved_input">--split_interleaved_input, --split_paired_end</a></h4>
+<p><strong>Help</strong>: Splits a single fastq file containing paired end reads into two files before running CRISPResso</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="trimming-adapter"><a class="header" href="#trimming-adapter">Trimming Adapter</a></h3>
+<h4 id="trim_sequences"><a class="header" href="#trim_sequences">--trim_sequences</a></h4>
+<p><strong>Help</strong>: Enable the trimming with fastp</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="trimmomatic-command"><a class="header" href="#trimmomatic-command">Trimmomatic Command</a></h3>
+<h4 id="trimmomatic_command"><a class="header" href="#trimmomatic_command">--trimmomatic_command</a></h4>
+<p><strong>Help</strong>: DEPRECATED in v2.3.0, use <code>--fastp_command</code></p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>None</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="trimmomatic-options-string"><a class="header" href="#trimmomatic-options-string">Trimmomatic Options String</a></h3>
+<h4 id="trimmomatic_options_string"><a class="header" href="#trimmomatic_options_string">--trimmomatic_options_string</a></h4>
+<p><strong>Help</strong>: DEPRECATED in v2.3.0, use <code>--fastp_options_string</code></p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="flash-command"><a class="header" href="#flash-command">Flash Command</a></h3>
+<h4 id="flash_command"><a class="header" href="#flash_command">--flash_command</a></h4>
+<p><strong>Help</strong>: DEPRECATED in v2.3.0, use <code>--fastp_command</code></p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>None</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="fastp-command"><a class="header" href="#fastp-command">Fastp Command</a></h3>
+<h4 id="fastp_command"><a class="header" href="#fastp_command">--fastp_command</a></h4>
+<p><strong>Help</strong>: Command to run fastp</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>fastp</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="crispresso-merge"><a class="header" href="#crispresso-merge">CRISPResso Merge</a></h3>
+<h4 id="crispresso_merge"><a class="header" href="#crispresso_merge">--crispresso_merge</a></h4>
+<p><strong>Help</strong>: If selected with paired end reads, the reads will be merged using the CRISPResso aligner.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a></p>
+<h3 id="fastp-options-string"><a class="header" href="#fastp-options-string">Fastp Options String</a></h3>
+<h4 id="fastp_options_string"><a class="header" href="#fastp_options_string">--fastp_options_string</a></h4>
+<p><strong>Help</strong>: Override options for fastp, e.g. <code>--length_required 70 --umi</code></p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="min-paired-end-reads-overlap"><a class="header" href="#min-paired-end-reads-overlap">Min Paired End Reads Overlap</a></h3>
+<h4 id="min_paired_end_reads_overlap"><a class="header" href="#min_paired_end_reads_overlap">--min_paired_end_reads_overlap</a></h4>
+<p><strong>Help</strong>: Parameter for the fastp read merging step. Minimum required overlap length between two reads to provide a confident overlap</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>10</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="max-paired-end-reads-overlap"><a class="header" href="#max-paired-end-reads-overlap">Max Paired End Reads Overlap</a></h3>
+<h4 id="max_paired_end_reads_overlap"><a class="header" href="#max_paired_end_reads_overlap">--max_paired_end_reads_overlap</a></h4>
+<p><strong>Help</strong>: DEPRECATED in v2.3.0</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>None</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="samtools-exclude-flags"><a class="header" href="#samtools-exclude-flags">Samtools Exclude Flags</a></h3>
+<h4 id="samtools_exclude_flags"><a class="header" href="#samtools_exclude_flags">--samtools_exclude_flags</a></h4>
+<p><strong>Help</strong>: Exclude reads with any of the specified flags set in the SAM/BAM file. Flags can be specified in either base 16 (hex) or base 10. Default is 4 (read unmapped).</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>4</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="samtools-exclude-flags-core"><a class="header" href="#samtools-exclude-flags-core">Samtools Exclude Flags Core</a></h3>
+<h4 id="samtools_exclude_flags_core"><a class="header" href="#samtools_exclude_flags_core">--samtools_exclude_flags</a></h4>
+<p><strong>Help</strong>: Exclude reads with any of the specified flags set in the SAM/BAM file. Flags can be specified in either base 16 (hex) or base 10. Default is 0 (no reads filtered).</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>0</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a></p>
+<h3 id="stringent-flash-merging"><a class="header" href="#stringent-flash-merging">Stringent Flash Merging</a></h3>
+<h4 id="stringent_flash_merging"><a class="header" href="#stringent_flash_merging">--stringent_flash_merging</a></h4>
+<p><strong>Help</strong>: DEPRECATED in v2.3.0</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="quantification-window-size"><a class="header" href="#quantification-window-size">Quantification Window Size</a></h3>
+<h4 id="quantification_window_size"><a class="header" href="#quantification_window_size">-w, --quantification_window_size, --window_around_sgrna</a></h4>
+<p><strong>Help</strong>: Defines the size (in bp) of the quantification window extending from the position specified by the '--cleavage_offset' or '--quantification_window_center' parameter in relation to the provided guide RNA sequence(s) (--sgRNA). Mutations within this number of bp from the quantification window center are used in classifying reads as modified or unmodified. A value of 0 disables this window and indels in the entire amplicon are considered. Default is 1, 1bp on each side of the cleavage position for a total length of 2bp. Multiple quantification window sizes (corresponding to each guide specified by --guide_seq) can be specified with a comma-separated list.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>1</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="quantification-window-center"><a class="header" href="#quantification-window-center">Quantification Window Center</a></h3>
+<h4 id="quantification_window_center"><a class="header" href="#quantification_window_center">-wc, --quantification_window_center, --cleavage_offset</a></h4>
+<p><strong>Help</strong>: Center of quantification window to use within respect to the 3' end of the provided sgRNA sequence. Remember that the sgRNA sequence must be entered without the PAM. For cleaving nucleases, this is the predicted cleavage position. The default is -3 and is suitable for the Cas9 system. For other nucleases, other cleavage offsets may be appropriate, for example, if using Cpf1 this parameter would be set to 1. For base editors, this could be set to -17 to only include mutations near the 5' end of the sgRNA. Multiple quantification window centers (corresponding to each guide specified by --guide_seq) can be specified with a comma-separated list.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>-3</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="exclude-bp-from-left"><a class="header" href="#exclude-bp-from-left">Exclude bp From Left</a></h3>
+<h4 id="exclude_bp_from_left"><a class="header" href="#exclude_bp_from_left">--exclude_bp_from_left</a></h4>
+<p><strong>Help</strong>: Exclude bp from the left side of the amplicon sequence for the quantification of the indels</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>15</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="exclude-bp-from-right"><a class="header" href="#exclude-bp-from-right">Exclude bp From Right</a></h3>
+<h4 id="exclude_bp_from_right"><a class="header" href="#exclude_bp_from_right">--exclude_bp_from_right</a></h4>
+<p><strong>Help</strong>: Exclude bp from the right side of the amplicon sequence for the quantification of the indels</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>15</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="use-legacy-insertion-quantification"><a class="header" href="#use-legacy-insertion-quantification">Use Legacy Insertion Quantification</a></h3>
+<h4 id="use_legacy_insertion_quantification"><a class="header" href="#use_legacy_insertion_quantification">--use_legacy_insertion_quantification</a></h4>
+<p><strong>Help</strong>: If set, the legacy insertion quantification method will be used (i.e. with a 1bp quantification window, indels at the cut site and 1bp away from the cut site would be quantified). By default (if this parameter is not set) with a 1bp quantification window, only insertions at the cut site will be quantified.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="ignore-substitutions"><a class="header" href="#ignore-substitutions">Ignore Substitutions</a></h3>
+<h4 id="ignore_substitutions"><a class="header" href="#ignore_substitutions">--ignore_substitutions</a></h4>
+<p><strong>Help</strong>: Ignore substitutions events for the quantification and visualization</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="ignore-insertions"><a class="header" href="#ignore-insertions">Ignore Insertions</a></h3>
+<h4 id="ignore_insertions"><a class="header" href="#ignore_insertions">--ignore_insertions</a></h4>
+<p><strong>Help</strong>: Ignore insertions events for the quantification and visualization</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="ignore-deletions"><a class="header" href="#ignore-deletions">Ignore Deletions</a></h3>
+<h4 id="ignore_deletions"><a class="header" href="#ignore_deletions">--ignore_deletions</a></h4>
+<p><strong>Help</strong>: Ignore deletions events for the quantification and visualization</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="discard-indel-reads"><a class="header" href="#discard-indel-reads">Discard Indel Reads</a></h3>
+<h4 id="discard_indel_reads"><a class="header" href="#discard_indel_reads">--discard_indel_reads</a></h4>
+<p><strong>Help</strong>: Discard reads with indels in the quantification window from analysis</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="needleman-wunsch-gap-open"><a class="header" href="#needleman-wunsch-gap-open">Needleman Wunsch Gap Open</a></h3>
+<h4 id="needleman_wunsch_gap_open"><a class="header" href="#needleman_wunsch_gap_open">--needleman_wunsch_gap_open</a></h4>
+<p><strong>Help</strong>: Gap open option for Needleman-Wunsch alignment</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>-20</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="needleman-wunsch-gap-extend"><a class="header" href="#needleman-wunsch-gap-extend">Needleman Wunsch Gap Extend</a></h3>
+<h4 id="needleman_wunsch_gap_extend"><a class="header" href="#needleman_wunsch_gap_extend">--needleman_wunsch_gap_extend</a></h4>
+<p><strong>Help</strong>: Gap extend option for Needleman-Wunsch alignment</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>-2</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="needleman-wunsch-gap-incentive"><a class="header" href="#needleman-wunsch-gap-incentive">Needleman Wunsch Gap Incentive</a></h3>
+<h4 id="needleman_wunsch_gap_incentive"><a class="header" href="#needleman_wunsch_gap_incentive">--needleman_wunsch_gap_incentive</a></h4>
+<p><strong>Help</strong>: Gap incentive value for inserting indels at cut sites</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>1</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="needleman-wunsch-alignment-matrix-location"><a class="header" href="#needleman-wunsch-alignment-matrix-location">Needleman Wunsch Alignment Matrix Location</a></h3>
+<h4 id="needleman_wunsch_aln_matrix_loc"><a class="header" href="#needleman_wunsch_aln_matrix_loc">--needleman_wunsch_aln_matrix_loc</a></h4>
+<p><strong>Help</strong>: Location of the matrix specifying substitution scores in the NCBI format (see ftp://ftp.ncbi.nih.gov/blast/matrices/)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>EDNAFULL</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="plot-histogram-outliers"><a class="header" href="#plot-histogram-outliers">Plot Histogram Outliers</a></h3>
+<h4 id="plot_histogram_outliers"><a class="header" href="#plot_histogram_outliers">--plot_histogram_outliers</a></h4>
+<p><strong>Help</strong>: If set, all values will be shown on histograms. By default (if unset), histogram ranges are limited to plotting data within the 99 percentile.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="plot-window-size"><a class="header" href="#plot-window-size">Plot Window Size</a></h3>
+<h4 id="plot_window_size"><a class="header" href="#plot_window_size">--plot_window_size, --offset_around_cut_to_plot</a></h4>
+<p><strong>Help</strong>: Defines the size of the window extending from the quantification window center to plot. Nucleotides within plot_window_size of the quantification_window_center for each guide are plotted.</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>20</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="min-frequency-alleles-around-cut-to-plot"><a class="header" href="#min-frequency-alleles-around-cut-to-plot">Min Frequency Alleles Around Cut To Plot</a></h3>
+<h4 id="min_frequency_alleles_around_cut_to_plot"><a class="header" href="#min_frequency_alleles_around_cut_to_plot">--min_frequency_alleles_around_cut_to_plot</a></h4>
+<p><strong>Help</strong>: Minimum % reads required to report an allele in the alleles table plot.</p>
+<p><strong>Type</strong>: <code>float</code></p>
+<p><strong>Default</strong>: <code>0.2</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="expand-allele-plots-by-quantification"><a class="header" href="#expand-allele-plots-by-quantification">Expand Allele Plots By Quantification</a></h3>
+<h4 id="expand_allele_plots_by_quantification"><a class="header" href="#expand_allele_plots_by_quantification">--expand_allele_plots_by_quantification</a></h4>
+<p><strong>Help</strong>: If set, alleles with different modifications in the quantification window (but not necessarily in the plotting window (e.g. for another sgRNA)) are plotted on separate lines, even though they may have the same apparent sequence. To force the allele plot and the allele table to be the same, set this parameter. If unset, all alleles with the same sequence will be collapsed into one row.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="allele-plot-percentages-only-for-assigned-reference"><a class="header" href="#allele-plot-percentages-only-for-assigned-reference">Allele Plot Percentages Only for Assigned Reference</a></h3>
+<h4 id="allele_plot_pcts_only_for_assigned_reference"><a class="header" href="#allele_plot_pcts_only_for_assigned_reference">--allele_plot_pcts_only_for_assigned_reference</a></h4>
+<p><strong>Help</strong>: If set, in the allele plots, the percentages will show the percentage as a percent of reads aligned to the assigned reference. Default behavior is to show percentage as a percent of all reads.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="quantification-window-coordinates"><a class="header" href="#quantification-window-coordinates">Quantification Window Coordinates</a></h3>
+<h4 id="quantification_window_coordinates"><a class="header" href="#quantification_window_coordinates">-qwc, --quantification_window_coordinates</a></h4>
+<p><strong>Help</strong>: Bp positions in the amplicon sequence specifying the quantification window. This parameter overrides values of the '--quantification_window_center', '--cleavage_offset', '--window_around_sgrna' or '--window_around_sgrna' values. Any indels/substitutions outside this window are excluded. Indexes are 0-based, meaning that the first nucleotide is position 0. Ranges are separted by the dash sign (e.g. 'start-stop'), and multiple ranges can be separated by the underscore (_) (can be comma-separated list of values, corresponding to amplicon sequences given in --amplicon_seq e.g. 5-10,5-10_20-30 would specify the 6th-11th bp in the first reference and the 6th-11th and 21st-31st bp in the second reference). A value of 0 disables this filter for a particular amplicon (e.g. 0,90-110 This would disable the quantification window for the first amplicon and specify the quantification window of 90-110 for the second).Note that if there are multiple amplicons provided, and only one quantification window coordinate is provided, the same quantification window will be used for all amplicons and be adjusted to account for insertions/deletions.(default: None)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="annotate-wildtype-allele"><a class="header" href="#annotate-wildtype-allele">Annotate Wildtype Allele</a></h3>
+<h4 id="annotate_wildtype_allele"><a class="header" href="#annotate_wildtype_allele">--annotate_wildtype_allele</a></h4>
+<p><strong>Help</strong>: Wildtype alleles in the allele table plots will be marked with this string (e.g. **).</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="keep-intermediate"><a class="header" href="#keep-intermediate">Keep Intermediate</a></h3>
+<h4 id="keep_intermediate"><a class="header" href="#keep_intermediate">--keep_intermediate</a></h4>
+<p><strong>Help</strong>: Keep all the intermediate files</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="dump"><a class="header" href="#dump">Dump</a></h3>
+<h4 id="dump"><a class="header" href="#dump">--dump</a></h4>
+<p><strong>Help</strong>: Dump numpy arrays and pandas dataframes to file for debugging purposes</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="write-detailed-allele-table"><a class="header" href="#write-detailed-allele-table">Write Detailed Allele Table</a></h3>
+<h4 id="write_detailed_allele_table"><a class="header" href="#write_detailed_allele_table">--write_detailed_allele_table</a></h4>
+<p><strong>Help</strong>: If set, a detailed allele table will be written with the following columns:</p>
+<ul>
+<li>#Reads: the number of reads this allele represents.</li>
+<li>Aligned_Sequence: the alignment of the read sequence.</li>
+<li>Reference_Sequence: the alignment of the amplicon sequence.</li>
+<li>n_inserted: the number of insertions within the quantification window.</li>
+<li>n_deleted: the number of deletions within the quantification window.</li>
+<li>n_mutated: the number of substitutions within the quantification window.</li>
+<li>Reference_Name: the amplicon name to which this allele is assigned.</li>
+<li>Read_Status: the bin to which this allele is classified.</li>
+<li>Aligned_Reference_Names: if there are multiple amplicons, this lists the amplicon names. The order corresponds to the alignment scores in Aligned_Reference_Scores.</li>
+<li>Aligned_Reference_Scores: the alignment score (out of 100) for each amplicon.</li>
+<li>ref_positions: this represents the indices in the Aligned_Sequence that map back to the original sequence. Negative values represent places that don't map back to the original reference.</li>
+<li>all_insertion_positions: all of the indices where there is an insertion regardless of the quantification window.</li>
+<li>all_insertion_left_positions: for all insertions, the left most index (e.g. where each insertion starts).</li>
+<li>insertion_positions: the insertion positions within the quantification window.</li>
+<li>insertion_coordinates: the start and end indices of the insertions within the quantificaiton window.</li>
+<li>insertion_sizes: the size of each insertion within the quantification window.</li>
+<li>all_deletion_positions: all of the indices where there is a deletion regardless of the quantification window.</li>
+<li>deletion_positions: the indices where there is a deletion within the quantification window.</li>
+<li>deletion_coordinates: the start and end indices of the deletions within the quantification window.</li>
+<li>deletion_sizes: the size of the deletions within the quantification window.</li>
+<li>all_substitution_positions: all of the indices where there is a substitution.</li>
+<li>substitution_positions: the indices where there is a substitution within the quantification window.</li>
+<li>substitution_values: the nucleotide to which it is substituted within the quantification window.</li>
+<li>%Reads: the percentage of read this allele represents.</li>
+</ul>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="fastq-output"><a class="header" href="#fastq-output">Fastq Output</a></h3>
+<h4 id="fastq_output"><a class="header" href="#fastq_output">--fastq_output</a></h4>
+<p><strong>Help</strong>: If set, a fastq file with annotations for each read will be produced.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="bam-output"><a class="header" href="#bam-output">Bam Output</a></h3>
+<h4 id="bam_output"><a class="header" href="#bam_output">--bam_output</a></h4>
+<p><strong>Help</strong>: If set, a bam file with alignments for each read will be produced.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="bowtie2-index"><a class="header" href="#bowtie2-index">Bowtie2 Index</a></h3>
+<h4 id="bowtie2_index"><a class="header" href="#bowtie2_index">-x, --bowtie2_index</a></h4>
+<p><strong>Help</strong>: Basename of Bowtie2 index for the reference genome</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="zip-output"><a class="header" href="#zip-output">Zip Output</a></h3>
+<h4 id="zip_output"><a class="header" href="#zip_output">--zip_output</a></h4>
+<p><strong>Help</strong>: If set, the output will be placed in a zip folder.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="max-rows-alleles-around-cut-to-plot"><a class="header" href="#max-rows-alleles-around-cut-to-plot">Max Rows Alleles Around Cut To Plot</a></h3>
+<h4 id="max_rows_alleles_around_cut_to_plot"><a class="header" href="#max_rows_alleles_around_cut_to_plot">--max_rows_alleles_around_cut_to_plot</a></h4>
+<p><strong>Help</strong>: Maximum number of rows to report in the alleles table plot.</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>50</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="suppress-report"><a class="header" href="#suppress-report">Suppress Report</a></h3>
+<h4 id="suppress_report"><a class="header" href="#suppress_report">--suppress_report</a></h4>
+<p><strong>Help</strong>: Suppress output report</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="place-report-in-output-folder"><a class="header" href="#place-report-in-output-folder">Place Report In Output Folder</a></h3>
+<h4 id="place_report_in_output_folder"><a class="header" href="#place_report_in_output_folder">--place_report_in_output_folder</a></h4>
+<p><strong>Help</strong>: If true, report will be written inside the CRISPResso output folder. By default, the report will be written one directory up from the report output.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="suppress-plots"><a class="header" href="#suppress-plots">Suppress Plots</a></h3>
+<h4 id="suppress_plots"><a class="header" href="#suppress_plots">--suppress_plots</a></h4>
+<p><strong>Help</strong>: Suppress output plots</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="base-editor-output"><a class="header" href="#base-editor-output">Base Editor Output</a></h3>
+<h4 id="base_editor_output"><a class="header" href="#base_editor_output">--base_editor_output</a></h4>
+<p><strong>Help</strong>: Outputs plots and tables to aid in analysis of base editor studies.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="conversion-nuc-from"><a class="header" href="#conversion-nuc-from">Conversion Nuc From</a></h3>
+<h4 id="conversion_nuc_from"><a class="header" href="#conversion_nuc_from">--conversion_nuc_from</a></h4>
+<p><strong>Help</strong>: For base editor plots, this is the nucleotide targeted by the base editor</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>C</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="conversion-nuc-to"><a class="header" href="#conversion-nuc-to">Conversion Nuc To</a></h3>
+<h4 id="conversion_nuc_to"><a class="header" href="#conversion_nuc_to">--conversion_nuc_to</a></h4>
+<p><strong>Help</strong>: For base editor plots, this is the nucleotide produced by the base editor</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>T</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-spacer-sequence"><a class="header" href="#prime-editing-spacer-sequence">Prime Editing Spacer Sequence</a></h3>
+<h4 id="prime_editing_pegRNA_spacer_seq"><a class="header" href="#prime_editing_pegRNA_spacer_seq">--prime_editing_pegRNA_spacer_seq</a></h4>
+<p><strong>Help</strong>: pegRNA spacer sgRNA sequence used in prime editing. The spacer should not include the PAM sequence. The sequence should be given in the RNA 5'-&gt;3' order, so for Cas9, the PAM would be on the right side of the given sequence.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-extension-sequence"><a class="header" href="#prime-editing-extension-sequence">Prime Editing Extension Sequence</a></h3>
+<h4 id="prime_editing_pegRNA_extension_seq"><a class="header" href="#prime_editing_pegRNA_extension_seq">--prime_editing_pegRNA_extension_seq</a></h4>
+<p><strong>Help</strong>: Extension sequence used in prime editing. The sequence should be given in the RNA 5'-&gt;3' order, such that the sequence starts with the RT template including the edit, followed by the Primer-binding site (PBS).</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-pegrna-extension-quantification-window-size"><a class="header" href="#prime-editing-pegrna-extension-quantification-window-size">Prime Editing pegRNA Extension Quantification Window Size</a></h3>
+<h4 id="prime_editing_pegRNA_extension_quantification_window_size"><a class="header" href="#prime_editing_pegRNA_extension_quantification_window_size">--prime_editing_pegRNA_extension_quantification_window_size</a></h4>
+<p><strong>Help</strong>: Quantification window size (in bp) at flap site for measuring modifications anchored at the right side of the extension sequence. Similar to the --quantification_window parameter, the total length of the quantification window will be 2x this parameter. Default: 5bp (10bp total window size)</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>5</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-pegrna-scaffold-sequence"><a class="header" href="#prime-editing-pegrna-scaffold-sequence">Prime Editing pegRNA Scaffold Sequence</a></h3>
+<h4 id="prime_editing_pegRNA_scaffold_seq"><a class="header" href="#prime_editing_pegRNA_scaffold_seq">--prime_editing_pegRNA_scaffold_seq</a></h4>
+<p><strong>Help</strong>: If given, reads containing any of this scaffold sequence before extension sequence (provided by --prime_editing_extension_seq) will be classified as 'Scaffold-incorporated'. The sequence should be given in the 5'-&gt;3' order such that the RT template directly follows this sequence. A common value is 'GGCACCGAGUCGGUGC'.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-pegrna-scaffold-min-match-length"><a class="header" href="#prime-editing-pegrna-scaffold-min-match-length">Prime Editing pegRNA Scaffold Min Match Length</a></h3>
+<h4 id="prime_editing_pegRNA_scaffold_min_match_length"><a class="header" href="#prime_editing_pegRNA_scaffold_min_match_length">--prime_editing_pegRNA_scaffold_min_match_length</a></h4>
+<p><strong>Help</strong>: Minimum number of bases matching scaffold sequence for the read to be counted as 'Scaffold-incorporated'. If the scaffold sequence matches the reference sequence at the incorporation site, the minimum number of bases to match will be minimally increased (beyond this parameter) to disambiguate between prime-edited and scaffold-incorporated sequences.</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Default</strong>: <code>1</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-nicking-guide-sequence"><a class="header" href="#prime-editing-nicking-guide-sequence">Prime Editing Nicking Guide Sequence</a></h3>
+<h4 id="prime_editing_nicking_guide_seq"><a class="header" href="#prime_editing_nicking_guide_seq">--prime_editing_nicking_guide_seq</a></h4>
+<p><strong>Help</strong>: Nicking sgRNA sequence used in prime editing. The sgRNA should not include the PAM sequence. The sequence should be given in the RNA 5'-&gt;3' order, so for Cas9, the PAM would be on the right side of the sequence</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-override-prime-edited-reference-sequence"><a class="header" href="#prime-editing-override-prime-edited-reference-sequence">Prime Editing Override Prime Edited Reference Sequence</a></h3>
+<h4 id="prime_editing_override_prime_edited_ref_seq"><a class="header" href="#prime_editing_override_prime_edited_ref_seq">--prime_editing_override_prime_edited_ref_seq</a></h4>
+<p><strong>Help</strong>: If given, this sequence will be used as the prime-edited reference sequence. This may be useful if the prime-edited reference sequence has large indels or the algorithm cannot otherwise infer the correct reference sequence.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="prime-editing-override-sequence-checks"><a class="header" href="#prime-editing-override-sequence-checks">Prime Editing Override Sequence Checks</a></h3>
+<h4 id="prime_editing_override_sequence_checks"><a class="header" href="#prime_editing_override_sequence_checks">--prime_editing_override_sequence_checks</a></h4>
+<p><strong>Help</strong>: If set, checks to assert that the prime editing guides and extension sequence are in the proper orientation are not performed. This may be useful if the checks are failing inappropriately, but the user is confident that the sequences are correct.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="crispresso-1-mode"><a class="header" href="#crispresso-1-mode">CRISPResso 1 Mode</a></h3>
+<h4 id="crispresso1_mode"><a class="header" href="#crispresso1_mode">--crispresso1_mode</a></h4>
+<p><strong>Help</strong>: Parameter usage as in CRISPResso 1</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="dsodn"><a class="header" href="#dsodn">dsODN</a></h3>
+<h4 id="dsODN"><a class="header" href="#dsODN">--dsODN</a></h4>
+<p><strong>Help</strong>: Label reads with the dsODN sequence provided</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="auto"><a class="header" href="#auto">Auto</a></h3>
+<h4 id="auto"><a class="header" href="#auto">--auto</a></h4>
+<p><strong>Help</strong>: Infer amplicon sequence from most common reads</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="debug"><a class="header" href="#debug">Debug</a></h3>
+<h4 id="debug"><a class="header" href="#debug">--debug</a></h4>
+<p><strong>Help</strong>: Show debug messages</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="no-rerun"><a class="header" href="#no-rerun">No Rerun</a></h3>
+<h4 id="no_rerun"><a class="header" href="#no_rerun">--no_rerun</a></h4>
+<p><strong>Help</strong>: Don't rerun CRISPResso2 if a run using the same parameters has already been finished.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="number-of-processes"><a class="header" href="#number-of-processes">Number of Processes</a></h3>
+<h4 id="n_processes"><a class="header" href="#n_processes">-p, --n_processes</a></h4>
+<p><strong>Help</strong>: Specify the number of processes to use for analysis. Please use with caution since increasing this parameter will significantly increase the memory required to run CRISPResso. Can be set to 'max'.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>1</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="bam-input"><a class="header" href="#bam-input">Bam Input</a></h3>
+<h4 id="bam_input"><a class="header" href="#bam_input">--bam_input</a></h4>
+<p><strong>Help</strong>: Aligned reads for processing in bam format</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="bam-chromosome-location"><a class="header" href="#bam-chromosome-location">BAM Chromosome Location</a></h3>
+<h4 id="bam_chr_loc"><a class="header" href="#bam_chr_loc">--bam_chr_loc</a></h4>
+<p><strong>Help</strong>: Chromosome location in bam for reads to process. For example: 'chr1:50-100' or 'chrX'.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="batch-settings"><a class="header" href="#batch-settings">Batch Settings</a></h3>
+<h4 id="batch_settings"><a class="header" href="#batch_settings">-bs, --batch_settings</a></h4>
+<p><strong>Help</strong>: Settings file for batch. Must be tab-separated text file. The header row contains CRISPResso parameters (e.g., fastq_r1, fastq_r2, amplicon_seq, and other optional parameters). Each following row sets parameters for an additional batch.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./batch/tool.html">Batch</a></p>
+<h3 id="skip-failed"><a class="header" href="#skip-failed">Skip Failed</a></h3>
+<h4 id="skip_failed"><a class="header" href="#skip_failed">--skip_failed</a></h4>
+<p><strong>Help</strong>: Continue with batch analysis even if one sample fails</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="min-reads-for-inclusion"><a class="header" href="#min-reads-for-inclusion">Min Reads For Inclusion</a></h3>
+<h4 id="min_reads_for_inclusion"><a class="header" href="#min_reads_for_inclusion">--min_reads_for_inclusion</a></h4>
+<p><strong>Help</strong>: Minimum number of reads for a batch to be included in the batch summary</p>
+<p><strong>Type</strong>: <code>int</code></p>
+<p><strong>Tools</strong>: <a href="./batch/tool.html">Batch</a></p>
+<h3 id="batch-output-folder"><a class="header" href="#batch-output-folder">Batch Output Folder</a></h3>
+<h4 id="batch_output_folder"><a class="header" href="#batch_output_folder">-bo, --batch_output_folder</a></h4>
+<p><strong>Help</strong>: Directory where batch analysis output will be stored</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./batch/tool.html">Batch</a></p>
+<h3 id="suppress-batch-summary-plots"><a class="header" href="#suppress-batch-summary-plots">Suppress Batch Summary Plots</a></h3>
+<h4 id="suppress_batch_summary_plots"><a class="header" href="#suppress_batch_summary_plots">--suppress_batch_summary_plots</a></h4>
+<p><strong>Help</strong>: Suppress batch summary plots - e.g. if many samples are run at once, the summary plots of all sub-runs may be too large. This parameter suppresses the production of these plots.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./batch/tool.html">Batch</a></p>
+<h3 id="crispresso-command"><a class="header" href="#crispresso-command">CRISPResso Command</a></h3>
+<h4 id="crispresso_command"><a class="header" href="#crispresso_command">--crispresso_command</a></h4>
+<p><strong>Help</strong>: CRISPResso command to call</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>CRISPResso</code></p>
+<p><strong>Tools</strong>: <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./meta/tool.html">Meta</a></p>
+<h3 id="amplicons-file"><a class="header" href="#amplicons-file">Amplicons File</a></h3>
+<h4 id="amplicons_file"><a class="header" href="#amplicons_file">-f, --amplicons_file</a></h4>
+<p><strong>Help</strong>: Amplicons description file. This file is a tab-delimited text file with up to 14 columns (2 required):</p>
+<ul>
+<li>amplicon_name:  an identifier for the amplicon (must be unique).</li>
+<li>amplicon_seq:  amplicon sequence used in the experiment.</li>
+<li>guide_seq (OPTIONAL):  sgRNA sequence used for this amplicon without the PAM sequence. Multiple guides can be given separated by commas and not spaces.</li>
+<li>expected_hdr_amplicon_seq (OPTIONAL): expected amplicon sequence in case of HDR.</li>
+<li>coding_seq (OPTIONAL): Subsequence(s) of the amplicon corresponding to coding sequences. If more than one separate them by commas and not spaces.</li>
+<li>prime_editing_pegRNA_spacer_seq (OPTIONAL): pegRNA spacer sgRNA sequence used in prime editing. The spacer should not include the PAM sequence. The sequence should be given in the RNA 5'-&gt;3' order, so for Cas9, the PAM would be on the right side of the given sequence.</li>
+<li>prime_editing_nicking_guide_seq (OPTIONAL): Nicking sgRNA sequence used in prime editing. The sgRNA should not include the PAM sequence. The sequence should be given in the RNA 5'-&gt;3' order, so for Cas9, the PAM would be on the right side of the sequence.</li>
+<li>prime_editing_pegRNA_extension_seq (OPTIONAL): Extension sequence used in prime editing. The sequence should be given in the RNA 5'-&gt;3' order, such that the sequence starts with the RT template including the edit, followed by the Primer-binding site (PBS).</li>
+<li>prime_editing_pegRNA_scaffold_seq (OPTIONAL): If given, reads containing any of this scaffold sequence before extension sequence (provided by --prime_editing_extension_seq) will be classified as 'Scaffold-incorporated'. The sequence should be given in the 5'-&gt;3' order such that the RT template directly follows this sequence. A common value ends with 'GGCACCGAGUCGGUGC'.</li>
+<li>prime_editing_pegRNA_scaffold_min_match_length (OPTIONAL): Minimum number of bases matching scaffold sequence for the read to be counted as 'Scaffold-incorporated'. If the scaffold sequence matches the reference sequence at the incorporation site, the minimum number of bases to match will be minimally increased (beyond this parameter) to disambiguate between prime-edited and scaffold-incorporated sequences.</li>
+<li>prime_editing_override_prime_edited_ref_seq (OPTIONAL): If given, this sequence will be used as the prime-edited reference sequence. This may be useful if the prime-edited reference sequence has large indels or the algorithm cannot otherwise infer the correct reference sequence.</li>
+<li>quantification_window_coordinates (OPTIONAL): Bp positions in the amplicon sequence specifying the quantification window. This parameter overrides values of the '--quantification_window_center', '-- cleavage_offset', '--window_around_sgrna' or '-- window_around_sgrna' values. Any indels/substitutions outside this window are excluded. Indexes are 0-based, meaning that the first nucleotide is position 0. Ranges are separated by the dash sign like 'start-stop', and multiple ranges can be separated by the underscore (_). A value of 0 disables this filter. (can be comma-separated list of values, corresponding to amplicon sequences given in --amplicon_seq e.g. 5-10,5-10_20-30 would specify the 5th-10th bp in the first reference and the 5th-10th and 20th-30th bp in the second reference) (default: None)</li>
+<li>quantification_window_size (OPTIONAL): Defines the size (in bp) of the quantification window extending from the position specified by the '--cleavage_offset' or '--quantification_window_center' parameter in relation to the provided guide RNA sequence(s) (--sgRNA). Mutations within this number of bp from the quantification window center are used in classifying reads as modified or unmodified. A value of 0 disables this window and indels in the entire amplicon are considered. Default is 1, 1bp on each side of the cleavage position for a total length of 2bp.</li>
+<li>quantification_window_center (OPTIONAL): Center of quantification window to use within respect to the 3' end of the provided sgRNA sequence. Remember that the sgRNA sequence must be entered without the PAM. For cleaving nucleases, this is the predicted cleavage position. The default is -3 and is suitable for the Cas9 system. For other nucleases, other cleavage offsets may be appropriate, for example, if using Cpf1 this parameter would be set to 1. For base editors, this could be set to -17.</li>
+</ul>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="gene-annotations"><a class="header" href="#gene-annotations">Gene Annotations</a></h3>
+<h4 id="gene_annotations"><a class="header" href="#gene_annotations">--gene_annotations</a></h4>
+<p><strong>Help</strong>: Gene Annotation Table from UCSC Genome Browser Tables (http://genome.ucsc.edu/cgi-bin/hgTables?command=start), please select as table 'knownGene', as output format 'all fields from selected table' and as file returned 'gzip compressed'</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./wgs/tool.html">WGS</a>, <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="bowtie2-options-string"><a class="header" href="#bowtie2-options-string">Bowtie2 Options String</a></h3>
+<h4 id="bowtie2_options_string"><a class="header" href="#bowtie2_options_string">--bowtie2_options_string</a></h4>
+<p><strong>Help</strong>: Override options for the Bowtie2 alignment command. By default, this is ' --end-to-end -N 0 --np 0 -mp 3,2 --score-min L,-5,-3(1-H)' where H is the default homology score.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="use-legacy-bowtie2-options-string"><a class="header" href="#use-legacy-bowtie2-options-string">Use Legacy Bowtie2 Options String</a></h3>
+<h4 id="use_legacy_bowtie2_options_string"><a class="header" href="#use_legacy_bowtie2_options_string">--use_legacy_bowtie2_options_string</a></h4>
+<p><strong>Help</strong>: Use legacy (more stringent) Bowtie2 alignment parameters: ' -k 1 --end-to-end -N 0 --np 0 '.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="minimum-reads-to-use-region"><a class="header" href="#minimum-reads-to-use-region">Minimum Reads to Use Region</a></h3>
+<h4 id="min_reads_to_use_region_pooled"><a class="header" href="#min_reads_to_use_region_pooled">--min_reads_to_use_region</a></h4>
+<p><strong>Help</strong>: Minimum number of reads that align to a region to perform the CRISPResso analysis</p>
+<p><strong>Type</strong>: <code>float</code></p>
+<p><strong>Default</strong>: <code>1000</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="skip-reporting-problematic-regions"><a class="header" href="#skip-reporting-problematic-regions">Skip Reporting Problematic Regions</a></h3>
+<h4 id="skip_reporting_problematic_regions"><a class="header" href="#skip_reporting_problematic_regions">--skip_reporting_problematic_regions</a></h4>
+<p><strong>Help</strong>: Skip reporting of problematic regions. By default, when both amplicons (-f) and genome (-x) are provided, problematic reads that align to the genome but to positions other than where the amplicons align are reported as problematic</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="compile-postrun-references"><a class="header" href="#compile-postrun-references">Compile Postrun References</a></h3>
+<h4 id="compile_postrun_references"><a class="header" href="#compile_postrun_references">--compile_postrun_references</a></h4>
+<p><strong>Help</strong>: If set, a file will be produced which compiles the reference sequences of frequent amplicons.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="compile-postrun-reference-allele-cutoff"><a class="header" href="#compile-postrun-reference-allele-cutoff">Compile Postrun Reference Allele Cutoff</a></h3>
+<h4 id="compile_postrun_reference_allele_cutoff"><a class="header" href="#compile_postrun_reference_allele_cutoff">--compile_postrun_reference_allele_cutoff</a></h4>
+<p><strong>Help</strong>: Only alleles with at least this percentage frequency in the population will be reported in the postrun analysis. This parameter is given as a percent, so 30 is 30%.</p>
+<p><strong>Type</strong>: <code>float</code></p>
+<p><strong>Default</strong>: <code>30</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="alternate-alleles"><a class="header" href="#alternate-alleles">Alternate Alleles</a></h3>
+<h4 id="alternate_alleles"><a class="header" href="#alternate_alleles">--alternate_alleles</a></h4>
+<p><strong>Help</strong>: Path to tab-separated file with alternate allele sequences for pooled experiments. This file has the columns 'region_name','reference_seqs', and 'reference_names' and gives the reference sequences of alternate alleles that will be passed to CRISPResso for each individual region for allelic analysis. Multiple reference alleles and reference names for a given region name are separated by commas (no spaces).</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="limit-open-files-for-demux"><a class="header" href="#limit-open-files-for-demux">Limit Open Files For Demux</a></h3>
+<h4 id="limit_open_files_for_demux"><a class="header" href="#limit_open_files_for_demux">--limit_open_files_for_demux</a></h4>
+<p><strong>Help</strong>: If set, only one file will be opened during demultiplexing of read alignment locations. This will be slightly slower as the reads must be sorted, but may be necessary if the number of amplicons is greater than the number of files that can be opened due to OS constraints.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="aligned-pooled-bam"><a class="header" href="#aligned-pooled-bam">Aligned Pooled Bam</a></h3>
+<h4 id="aligned_pooled_bam"><a class="header" href="#aligned_pooled_bam">--aligned_pooled_bam</a></h4>
+<p><strong>Help</strong>: Path to aligned input for CRISPRessoPooled processing. If this parameter is specified, the alignments in the given bam will be used to demultiplex reads. If this parameter is not set (default), input reads provided by --fastq_r1 (and optionally --fastq_r2) will be aligned to the reference genome using bowtie2. If the input bam is given, the corresponding reference fasta must also be given to extract reference genomic sequences via the parameter --bowtie2_index. Note that if the aligned reads are paired-end sequenced, they should already be merged into 1 read (e.g. via Flash) before alignment.</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="demultiplex-only-at-amplicons"><a class="header" href="#demultiplex-only-at-amplicons">Demultiplex Only At Amplicons</a></h3>
+<h4 id="demultiplex_only_at_amplicons"><a class="header" href="#demultiplex_only_at_amplicons">--demultiplex_only_at_amplicons</a></h4>
+<p><strong>Help</strong>: DEPRECATED in v2.3.2, see <code>demultiplex_genome_wide</code></p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="demultiplex-genome-wide"><a class="header" href="#demultiplex-genome-wide">Demultiplex Genome Wide</a></h3>
+<h4 id="demultiplex_genome_wide"><a class="header" href="#demultiplex_genome_wide">--demultiplex_genome_wide</a></h4>
+<p><strong>Help</strong>: If set, and an amplicon file (--amplicons_file) and reference sequence (--bowtie2_index) are provided, the entire genome will be demultiplexed and reads with the exact same start and stop coordinates as an amplicon will be assigned to that amplicon. If this flag is not set, reads overlapping alignment positions of amplicons will be demultiplexed and assigned to that amplicon.</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./pooled/tool.html">Pooled</a></p>
+<h3 id="bam-file"><a class="header" href="#bam-file">Bam File</a></h3>
+<h4 id="bam_file"><a class="header" href="#bam_file">-b, --bam_file</a></h4>
+<p><strong>Help</strong>: WGS aligned bam file</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Default</strong>: <code>bam filename</code></p>
+<p><strong>Tools</strong>: <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="region-file"><a class="header" href="#region-file">Region File</a></h3>
+<h4 id="region_file"><a class="header" href="#region_file">-f, --region_file</a></h4>
+<p><strong>Help</strong>: Regions description file. A BED format file containing the regions to analyze, one per line. The REQUIRED columns are:</p>
+<ul>
+<li>chr_id (chromosome name)</li>
+<li>bpstart (start position)</li>
+<li>bpend (end position)</li>
+</ul>
+<p>The optional columns are:</p>
+<ul>
+<li>name (an unique indentifier for the region)</li>
+<li>guide_seq</li>
+<li>expected_hdr_amplicon_seq</li>
+<li>coding_seq
+See CRISPResso --help for more details on these last 3 parameters</li>
+</ul>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="reference-file"><a class="header" href="#reference-file">Reference File</a></h3>
+<h4 id="reference_file"><a class="header" href="#reference_file">-r, --reference_file</a></h4>
+<p><strong>Help</strong>: A FASTA format reference file (for example hg19.fa for the human genome)</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="minimum-reads-to-use-region-1"><a class="header" href="#minimum-reads-to-use-region-1">Minimum Reads to Use Region</a></h3>
+<h4 id="min_reads_to_use_region_wgs"><a class="header" href="#min_reads_to_use_region_wgs">--min_reads_to_use_region</a></h4>
+<p><strong>Help</strong>: Minimum number of reads that align to a region to perform the CRISPResso analysis for WGS</p>
+<p><strong>Type</strong>: <code>float</code></p>
+<p><strong>Default</strong>: <code>10</code></p>
+<p><strong>Tools</strong>: <a href="./wgs/tool.html">WGS</a></p>
+<h3 id="crispresso-output-folder-1"><a class="header" href="#crispresso-output-folder-1">Crispresso Output Folder 1</a></h3>
+<h4 id="crispresso_output_folder_1"><a class="header" href="#crispresso_output_folder_1">crispresso_output_folder_1 (Positional Argument)</a></h4>
+<p><strong>Help</strong>: First output folder with CRISPResso analysis</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./compare/tool.html">Compare</a></p>
+<h3 id="crispresso-output-folder-2"><a class="header" href="#crispresso-output-folder-2">Crispresso Output Folder 2</a></h3>
+<h4 id="crispresso_output_folder_2"><a class="header" href="#crispresso_output_folder_2">crispresso_output_folder_2 (Positional Argument)</a></h4>
+<p><strong>Help</strong>: Second output folder with CRISPResso analysis</p>
+<p><strong>Type</strong>: <code>str</code></p>
+<p><strong>Tools</strong>: <a href="./compare/tool.html">Compare</a></p>
+<h3 id="sample-1-name"><a class="header" href="#sample-1-name">Sample 1 Name</a></h3>
+<h4 id="sample_1_name"><a class="header" href="#sample_1_name">-n1, --sample_1_name</a></h4>
+<p><strong>Help</strong>: Sample 1 name</p>
+<p><strong>Tools</strong>: <a href="./compare/tool.html">Compare</a></p>
+<h3 id="sample-2-name"><a class="header" href="#sample-2-name">Sample 2 Name</a></h3>
+<h4 id="sample_2_name"><a class="header" href="#sample_2_name">-n2, --sample_2_name</a></h4>
+<p><strong>Help</strong>: Sample 2 name</p>
+<p><strong>Tools</strong>: <a href="./compare/tool.html">Compare</a></p>
+<h3 id="reported-qvalue-cutoff"><a class="header" href="#reported-qvalue-cutoff">Reported Qvalue Cutoff</a></h3>
+<h4 id="reported_qvalue_cutoff"><a class="header" href="#reported_qvalue_cutoff">--reported_qvalue_cutoff</a></h4>
+<p><strong>Help</strong>: Q-value cutoff for significance in tests for differential editing. Each base position is tested (for insertions, deletions, substitutions, and all modifications) using Fisher's exact test, followed by Bonferroni correction. The number of bases with significance below this threshold in the quantification window are counted and reported in the output summary.</p>
+<p><strong>Type</strong>: <code>float</code></p>
+<p><strong>Default</strong>: <code>0.05</code></p>
+<p><strong>Tools</strong>: <a href="./compare/tool.html">Compare</a></p>
+<h3 id="disable-guardrails"><a class="header" href="#disable-guardrails">Disable Guardrails</a></h3>
+<h4 id="disable_guardrails"><a class="header" href="#disable_guardrails">--disable_guardrails</a></h4>
+<p><strong>Help</strong>: Disable guardrail warnings</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="use-matplotlib"><a class="header" href="#use-matplotlib">Use Matplotlib</a></h3>
+<h4 id="use_matplotlib"><a class="header" href="#use_matplotlib">--use_matplotlib</a></h4>
+<p><strong>Help</strong>: Use matplotlib for plotting instead of plotly/d3 when CRISPRessoPro is installed</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+<h3 id="halt-on-plot-fail"><a class="header" href="#halt-on-plot-fail">Halt On Plot Fail</a></h3>
+<h4 id="halt_on_plot_fail"><a class="header" href="#halt_on_plot_fail">--halt_on_plot_fail</a></h4>
+<p><strong>Help</strong>: Halt execution if a plot fails to generate</p>
+<p><strong>Type</strong>: <code>bool</code></p>
+<p><strong>Default</strong>: <code>False</code></p>
+<p><strong>Tools</strong>: <a href="./core/tool.html">Core</a>, <a href="./batch/tool.html">Batch</a>, <a href="./pooled/tool.html">Pooled</a>, <a href="./wgs/tool.html">WGS</a>, <a href="./compare/tool.html">Compare</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="changelog.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="core/tool.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="changelog.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="core/tool.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Pagefind Search -->
+        <script src="/pagefind/pagefind-ui.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Determine the correct bundle path based on current location
+                // Main site pages use global index, version pages use version-specific index
+                const path = window.location.pathname;
+                const versionMatch = path.match(/^\/(v[\d.]+|latest)\//);
+
+                let bundlePath, searchScope;
+                if (versionMatch) {
+                    // We're on a version page - use version-specific index
+                    bundlePath = '/' + versionMatch[1] + '/pagefind/';
+                    searchScope = versionMatch[1] === 'latest' ? 'latest version' : versionMatch[1];
+                } else {
+                    // We're on the main site - use global index
+                    bundlePath = '/pagefind/';
+                    searchScope = 'all versions';
+                }
+
+                // Initialize Pagefind UI
+                const pagefindOptions = {
+                    element: "#pagefind-search",
+                    bundlePath: bundlePath,
+                    showSubResults: true,
+                    showImages: false,
+                    showFilters: true,
+                    translations: {
+                        placeholder: "Search " + searchScope + "..."
+                    },
+                    ranking: {
+                        // Higher termSaturation allows pages with many term occurrences to rank higher
+                        termSaturation: 2.0
+                    }
+                };
+
+                // For global search, sort by version descending (newer versions first)
+                if (!versionMatch) {
+                    pagefindOptions.sort = { version: "desc" };
+                }
+
+                new PagefindUI(pagefindOptions);
+
+                // Custom "Show examples" toggle
+                const searchContainer = document.getElementById('pagefind-search');
+
+                // Add custom toggle after search input appears
+                const addToggle = function() {
+                    if (searchContainer.querySelector('.examples-toggle')) return;
+                    const drawer = searchContainer.querySelector('.pagefind-ui__drawer');
+                    if (drawer) {
+                        const toggle = document.createElement('label');
+                        toggle.className = 'examples-toggle';
+                        toggle.innerHTML = '<input type="checkbox" id="show-examples-toggle">Include Example Pages in Results';
+                        drawer.insertBefore(toggle, drawer.firstChild);
+
+                        toggle.querySelector('input').addEventListener('change', function(e) {
+                            if (e.target.checked) {
+                                searchContainer.classList.add('show-examples');
+                            } else {
+                                searchContainer.classList.remove('show-examples');
+                            }
+                        });
+                    }
+                };
+
+                // Mark example results based on title (only process results with loaded titles)
+                const markExamples = function() {
+                    searchContainer.querySelectorAll('.pagefind-ui__result:not(.example-checked)').forEach(function(result) {
+                        const title = result.querySelector('.pagefind-ui__result-link');
+                        // Only mark as checked once title text is loaded
+                        if (title && title.textContent.trim()) {
+                            result.classList.add('example-checked');
+                            if (title.textContent.toLowerCase().includes('example')) {
+                                result.classList.add('is-example');
+                            }
+                        }
+                    });
+                };
+
+                // Watch for UI changes
+                const observer = new MutationObserver(function() {
+                    addToggle();
+                    markExamples();
+                });
+                observer.observe(searchContainer, { childList: true, subtree: true });
+
+                // Handle search toggle button
+                const searchToggle = document.getElementById('search-toggle');
+                const pagefindContainer = document.getElementById('pagefind-container');
+
+                if (searchToggle && pagefindContainer) {
+                    searchToggle.addEventListener('click', function() {
+                        pagefindContainer.classList.toggle('active');
+                        if (pagefindContainer.classList.contains('active')) {
+                            // Focus the search input when opened
+                            const input = pagefindContainer.querySelector('input');
+                            if (input) input.focus();
+                        }
+                    });
+
+                    // Close on clicking outside the search box
+                    pagefindContainer.addEventListener('click', function(e) {
+                        if (e.target === pagefindContainer) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                    });
+
+                    // Close when clicking on a search result link
+                    pagefindContainer.addEventListener('click', function(e) {
+                        if (e.target.tagName === 'A' || e.target.closest('a')) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                    });
+
+                    // Close on Escape key
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && pagefindContainer.classList.contains('active')) {
+                            pagefindContainer.classList.remove('active');
+                        }
+                        // Open search with '/' or 's' key (like mdbook)
+                        if ((e.key === '/' || e.key === 's' || e.key === 'S') &&
+                            !pagefindContainer.classList.contains('active') &&
+                            !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                            e.preventDefault();
+                            pagefindContainer.classList.add('active');
+                            const input = pagefindContainer.querySelector('input');
+                            if (input) input.focus();
+                        }
+                    });
+                }
+            });
+        </script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
