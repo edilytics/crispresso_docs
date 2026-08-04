@@ -2,8 +2,36 @@ import urllib.request
 import json
 import os
 import re
+import glob
 
-VERSIONS = ['v2.3.0', 'v2.3.1', 'v2.3.2', 'v2.3.3', 'v2.3.4']
+# Canonical, complete changelog source.
+# NOTE: pinellab <tag>/CHANGELOG.md is unreliable (404s on older tags; the v2.3.4
+# tag lumps its entries under "## Unreleased") and pinellab/master lacks the
+# v2.3.4 header entirely. The edilytics fork master is the only source carrying
+# proper per-version headers, so generation depends on it. This is a manual
+# dependency: if the fork changelog isn't updated for a new release, generation
+# raises and surfaces as a red-CI signal (premise 6).
+CHANGELOG_URL = 'https://raw.githubusercontent.com/edilytics/CRISPResso2/master/CHANGELOG.md'
+
+_TAG_RE = re.compile(r'^v\d+\.\d+\.\d+$')
+
+
+def version_sort_key(tag):
+    """Numeric sort key for 'vX.Y.Z' tags.
+
+    Lexical sort breaks at v2.3.10 ('10' < '2' as strings); tuple-of-ints
+    comparison orders numerically and matches `sort -V`.
+    """
+    return tuple(int(p) for p in tag.lstrip('v').split('.'))
+
+
+def get_versions(root='.'):
+    """Documented version dirs under ``root``, semver-sorted ascending."""
+    tags = [os.path.basename(d.rstrip('/')) for d in glob.glob(os.path.join(root, 'v*/'))]
+    return sorted([t for t in tags if _TAG_RE.match(t)], key=version_sort_key)
+
+
+VERSIONS = get_versions()
 
 def download_and_parse_args_json(version, json_file_name='args.json'):
     json_url = f'https://raw.githubusercontent.com/pinellolab/CRISPResso2/{version}/CRISPResso2/args.json'
@@ -95,8 +123,7 @@ def create_tool_short_usage_markdown(version, tool, sub_dict):
 
 
 def get_changelog():
-    changelog_url = 'https://raw.githubusercontent.com/edilytics/CRISPResso2/master/CHANGELOG.md'
-    with urllib.request.urlopen(changelog_url) as fh:
+    with urllib.request.urlopen(CHANGELOG_URL) as fh:
         response = fh.read().decode('utf-8')
         return response
 
