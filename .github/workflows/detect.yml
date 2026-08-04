@@ -120,17 +120,30 @@ jobs:
         run: python scripts/add_version.py "${{ steps.decide.outputs.tag }}"
 
       - name: Commit & push branch
+        id: push
         if: steps.decide.outputs.proceed == 'true'
         run: |
           git config user.name "docs-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "docs-bot/${{ steps.decide.outputs.tag }}"
           git add -A
-          git commit -m "docs: add ${{ steps.decide.outputs.tag }} (auto-generated)" || true
-          git push origin "docs-bot/${{ steps.decide.outputs.tag }}"
+          # Guard against an empty PR: if add_version no-op'd (e.g. a transient
+          # API error made the documented-check miss an already-documented
+          # version), there's nothing to commit and we must not open a PR.
+          if git diff --cached --quiet; then
+            echo "Nothing to commit; ${{ steps.decide.outputs.tag }} already documented. Not opening a PR."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "docs: add ${{ steps.decide.outputs.tag }} (auto-generated)"
+          # --force: the bot branch is disposable and regenerated deterministically,
+          # so re-runs are idempotent (recovers if a prior run pushed but never
+          # opened a PR).
+          git push --force origin "docs-bot/${{ steps.decide.outputs.tag }}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Open PR
-        if: steps.decide.outputs.proceed == 'true'
+        if: steps.decide.outputs.proceed == 'true' && steps.push.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -161,7 +174,10 @@ jobs:
               echo '```'
             fi
           } > /tmp/pr_body.md
-          # Idempotent label (create if missing), then open the PR.
+          # Create the PR first (essential). Labeling is best-effort: creating
+          # a label can require admin permissions the default token lacks, so it
+          # must not be allowed to block or fail PR creation.
+          PR_URL=$(gh pr create --repo ${{ github.repository }} --base master \
+            --head "docs-bot/$TAG" --title "$TITLE" --body-file /tmp/pr_body.md)
           gh label create docs-bot --color 0E8A16 --description "Auto-generated docs version PR" 2>/dev/null || true
-          gh pr create --repo ${{ github.repository }} --base master \
-            --head "docs-bot/$TAG" --title "$TITLE" --body-file /tmp/pr_body.md --label docs-bot
+          gh pr edit "$PR_URL" --add-label docs-bot 2>/dev/null || true
