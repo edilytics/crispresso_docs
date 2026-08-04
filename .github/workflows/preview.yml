@@ -42,7 +42,10 @@ jobs:
       - uses: peaceiris/actions-mdbook@v2
         if: github.event.action != 'closed'
         with:
-          mdbook-version: latest
+          # Pinned: the custom index.hbs uses the 0.4.x {{#previous}}/{{#next}}
+          # block helpers, which mdbook 0.5.x removed. 0.4.52 matches the local
+          # build. Do NOT bump to `latest` without migrating the theme first.
+          mdbook-version: '0.4.52'
 
       - name: Fail fast on generation errors (premise 6)
         if: github.event.action != 'closed'
